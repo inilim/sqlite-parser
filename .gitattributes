@@ -7,5 +7,4 @@
 /phpstan.neon export-ignore
 /phpstan.neon.dist export-ignore
 /phpunit.xml.dist export-ignore
-/README.md export-ignore
 /tree.out export-ignore
