@@ -9,6 +9,7 @@ use Inilim\SqliteParser\Ast\Expression\BetweenExpression;
 use Inilim\SqliteParser\Ast\Expression\BinaryOperation;
 use Inilim\SqliteParser\Ast\Expression\CaseExpression;
 use Inilim\SqliteParser\Ast\Expression\CastExpression;
+use Inilim\SqliteParser\Ast\Expression\CollateExpression;
 use Inilim\SqliteParser\Ast\Expression\ColumnReference;
 use Inilim\SqliteParser\Ast\Expression\ExpressionList;
 use Inilim\SqliteParser\Ast\Expression\FunctionCall;
@@ -16,6 +17,7 @@ use Inilim\SqliteParser\Ast\Expression\InExpression;
 use Inilim\SqliteParser\Ast\Expression\IsNullExpression;
 use Inilim\SqliteParser\Ast\Expression\LikeExpression;
 use Inilim\SqliteParser\Ast\Expression\Literal;
+use Inilim\SqliteParser\Ast\Expression\Parameter;
 use Inilim\SqliteParser\Ast\Expression\Star;
 use Inilim\SqliteParser\Ast\Expression\Subquery;
 use Inilim\SqliteParser\Ast\Expression\UnaryOperation;
@@ -242,6 +244,7 @@ final class SqlPrinter
         '/' => 8,
         '%' => 8,
         '||' => 9,
+        'COLLATE' => 10,
     ];
 
     private const ASSOCIATIVE = ['+', '*', '||', 'AND', 'OR', '&', '|', '<<', '>>'];
@@ -278,6 +281,7 @@ final class SqlPrinter
             $node instanceof ExplainStatement => $this->renderExplain($node),
             $node instanceof EmptyStatement => '',
             $node instanceof Literal => $this->renderLiteral($node),
+            $node instanceof Parameter => $this->renderParameter($node),
             $node instanceof ColumnReference => $this->renderColumnReference($node),
             $node instanceof Star => '*',
             $node instanceof BinaryOperation => $this->renderBinary($node),
@@ -286,6 +290,7 @@ final class SqlPrinter
             $node instanceof InExpression => $this->renderIn($node),
             $node instanceof IsNullExpression => $this->renderIsNull($node),
             $node instanceof LikeExpression => $this->renderLike($node),
+            $node instanceof CollateExpression => $this->renderCollate($node),
             $node instanceof CastExpression => $this->renderCast($node),
             $node instanceof CaseExpression => $this->renderCase($node),
             $node instanceof FunctionCall => $this->renderFunctionCall($node),
@@ -535,7 +540,15 @@ final class SqlPrinter
             $sql .= 'IF NOT EXISTS ';
         }
         $sql .= $this->ident($ci->name) . ' ON ' . $this->ident($ci->table);
-        $sql .= ' (' . $this->renderIdentList($ci->columns) . ')';
+
+        $columns = [];
+        foreach ($ci->columns as $column) {
+            $columns[] = $column instanceof Node
+                ? $this->render($column)
+                : $this->ident($column);
+        }
+
+        $sql .= ' (' . implode(', ', $columns) . ')';
         if ($ci->where !== null) {
             $sql .= ' WHERE ' . $this->render($ci->where);
         }
@@ -721,8 +734,14 @@ final class SqlPrinter
             'string' => $this->stringLiteral((string) $lit->value),
             'int' => (string) $lit->value,
             'float' => var_export((float) $lit->value, true),
+            'parameter' => (string) $lit->value,
             default => var_export($lit->value, true),
         };
+    }
+
+    private function renderParameter(Parameter $parameter): string
+    {
+        return '{' . $parameter->name . '}';
     }
 
     private function renderColumnReference(ColumnReference $ref): string
@@ -821,6 +840,27 @@ final class SqlPrinter
         $sql .= $l->glob ? 'GLOB ' : 'LIKE ';
 
         return $sql . $this->render($l->pattern);
+    }
+
+    private function renderCollate(CollateExpression $c): string
+    {
+        $expression = $this->render($c->expression);
+
+        // COLLATE — постфиксный оператор самого высокого приоритета.
+        // Если операнд — более слабое выражение (binary/unary/логические
+        // постфиксы), нужно обернуть его в скобки, чтобы при повторном разборе
+        // получался тот же AST.
+        if ($c->expression instanceof BinaryOperation
+            || $c->expression instanceof UnaryOperation
+            || $c->expression instanceof BetweenExpression
+            || $c->expression instanceof IsNullExpression
+            || $c->expression instanceof LikeExpression
+            || $c->expression instanceof InExpression
+        ) {
+            $expression = '(' . $expression . ')';
+        }
+
+        return $expression . ' COLLATE ' . $this->ident($c->collation);
     }
 
     private function renderCast(CastExpression $c): string

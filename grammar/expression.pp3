@@ -259,10 +259,10 @@ FunctionCallWithOver
             } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\WindowSpecification) {
                 $spec = $child;
             } elseif ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
-                if (\strtoupper($child->value) === 'OVER') {
+                if (\strtoupper((string) $child->value) === 'OVER') {
                     continue;
                 }
-                $name = $child->value;
+                $name = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
             }
         }
 
@@ -275,7 +275,7 @@ FunctionCallWithOver
 
         return new \Inilim\SqliteParser\Ast\Expression\WindowFunction($fn, $spec, $name);
     }
-    : FunctionCall() ::T_OVER:: (WindowSpecification() | <T_IDENT>)
+    : FunctionCall() ::T_OVER:: (WindowSpecification() | <T_IDENT> | <T_QUOTED_IDENT>)
     | FunctionCall()
     ;
 
@@ -387,6 +387,18 @@ PostfixOp
                 return $left;
             }
             $v = \strtoupper($first->value);
+
+            if ('COLLATE' === $v) {
+                $collationToken = $children[1] ?? null;
+                if ($collationToken instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    return new \Inilim\SqliteParser\Ast\Expression\CollateExpression(
+                        $left,
+                        \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $collationToken->value),
+                    );
+                }
+
+                return $left;
+            }
 
             if ($v === '->' || $v === '->>') {
                 $right = $children[1] ?? null;
@@ -500,6 +512,8 @@ PostfixOp
     }
     : <T_ARROW> Unary()
     | <T_ARROW_TEXT> Unary()
+    | <T_COLLATE> <T_IDENT>
+    | <T_COLLATE> <T_QUOTED_IDENT>
     | <T_IS> (<T_NOT>)? ::T_NULL::
     | <T_LIKE> Additive()
     | <T_GLOB> Additive()
@@ -543,8 +557,24 @@ Literal
     ;
 
 Parameter
-    -> { return new \Inilim\SqliteParser\Ast\Expression\Literal($children->value, 'parameter'); }
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        $token = $children[0] ?? null;
+
+        if (!$token instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            return null;
+        }
+
+        $raw = (string) $token->value;
+
+        if (\str_starts_with($raw, '{') && \str_ends_with($raw, '}')) {
+            return new \Inilim\SqliteParser\Ast\Expression\Parameter(\substr($raw, 1, -1));
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\Literal($raw, 'parameter');
+    }
     : <T_PARAMETER>
+    | <T_NAMED_PARAMETER>
     ;
 
 IntLiteral
@@ -595,21 +625,20 @@ ColumnReference
     -> {
         $children = \is_array($children) ? $children : [$children];
 
-        $table = null;
-        $name  = null;
-
-        if (isset($children[1]) && $children[1] instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
-            $table = $children[0]->value;
-            $name  = $children[1]->value;
-        } else {
-            $name = $children[0]->value;
+        $parts = [];
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $parts[] = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
+            }
         }
 
-        return new \Inilim\SqliteParser\Ast\Expression\ColumnReference($name, $table);
+        if (\count($parts) === 2) {
+            return new \Inilim\SqliteParser\Ast\Expression\ColumnReference($parts[1], $parts[0]);
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\ColumnReference($parts[0] ?? '');
     }
-    : <T_IDENT> (::T_DOT:: (<T_IDENT> | <T_KEY>))?
-    | <T_QUOTED_IDENT> (::T_DOT:: (<T_QUOTED_IDENT> | <T_KEY>))?
-    | <T_KEY>
+    : (<T_IDENT> | <T_QUOTED_IDENT> | <T_KEY>) (::T_DOT:: (<T_IDENT> | <T_QUOTED_IDENT> | <T_KEY>))?
     ;
 
 FunctionCall

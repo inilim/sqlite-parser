@@ -65,6 +65,33 @@ final class Reducers
     }
 
     /**
+     * Снимает обрамляющие кавычки с идентификатора SQLite.
+     *
+     * Поддерживаются формы:
+     *   - `"double quoted"` (с раскрытием `""` -> `"`);
+     *   - `` `backtick quoted` `` (с раскрытием ``` `` ``` -> `` ` ``);
+     *   - `[bracket quoted]`.
+     *
+     * Если кавычек нет — строка возвращается как есть.
+     */
+    public static function unquoteIdentifier(string $raw): string
+    {
+        if (\str_starts_with($raw, '"') && \str_ends_with($raw, '"')) {
+            return \str_replace('""', '"', \substr($raw, 1, -1));
+        }
+
+        if (\str_starts_with($raw, '`') && \str_ends_with($raw, '`')) {
+            return \str_replace('``', '`', \substr($raw, 1, -1));
+        }
+
+        if (\str_starts_with($raw, '[') && \str_ends_with($raw, ']')) {
+            return \substr($raw, 1, -1);
+        }
+
+        return $raw;
+    }
+
+    /**
      * Сворачивает левоассоциативную цепочку в дерево BinaryOperation.
      *
      * Поддерживает два режима:

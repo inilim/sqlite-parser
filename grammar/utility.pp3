@@ -158,7 +158,7 @@ AttachStatement
                 continue;
             }
             if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
-                $schemaName = $child->value;
+                $schemaName = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
                 continue;
             }
         }
@@ -178,7 +178,7 @@ DetachStatement
         $schemaName = '';
         foreach ($children as $child) {
             if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
-                $schemaName = $child->value;
+                $schemaName = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
                 break;
             }
         }
@@ -242,7 +242,7 @@ TransactionStatement
                 continue;
             }
             if ($name === null) {
-                $name = (string) $item->value;
+                $name = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $item->value);
             }
         }
 
@@ -284,7 +284,7 @@ SavepointStatement
                 $type = $u;
                 continue;
             }
-            $name = (string) $child->value;
+            $name = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
         }
 
         return new \Inilim\SqliteParser\Ast\Statement\SavepointStatement($type, $name);
