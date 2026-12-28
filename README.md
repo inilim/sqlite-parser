@@ -53,6 +53,8 @@ $statement = $script->statements[0];
 
 ## AST overview
 
+See [API.md](API.md) for the complete list of public API classes.
+
 The AST is intentionally typed. Common node groups are:
 
 - Root:
@@ -164,6 +166,13 @@ echo $sql;
 
 The printer is intended for reconstruction and debugging. It does not preserve
 the exact original whitespace, comments, or formatting of the input SQL.
+
+Double-quote style is preserved for column references: the parser records
+whether an identifier was written as `"name"` (`ColumnReference::$quoted` and
+`ColumnReference::$tableQuoted`), and `SqlPrinter` prints it back with double
+quotes. This matters for SQLite's DQS (double-quoted string literal) fallback:
+`"paid"` may be a string literal when no column `paid` exists, while unquoted
+`paid` is always a column reference.
 
 ## Dumping AST structure
 

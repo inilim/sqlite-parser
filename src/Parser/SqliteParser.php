@@ -6127,17 +6127,28 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
         $children = \is_array($children) ? $children : [$children];
 
             $parts = [];
+            $quoted = [];
             foreach ($children as $child) {
                 if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
-                    $parts[] = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
+                    $raw = (string) $child->value;
+                    $parts[] = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier($raw);
+                    $quoted[] = \Inilim\SqliteParser\Grammar\Reducers::isDoubleQuotedIdentifier($raw);
                 }
             }
 
             if (\count($parts) === 2) {
-                return new \Inilim\SqliteParser\Ast\Expression\ColumnReference($parts[1], $parts[0]);
+                return new \Inilim\SqliteParser\Ast\Expression\ColumnReference(
+                    $parts[1],
+                    $parts[0],
+                    $quoted[1] ?? false,
+                    $quoted[0] ?? false,
+                );
             }
 
-            return new \Inilim\SqliteParser\Ast\Expression\ColumnReference($parts[0] ?? '');
+            return new \Inilim\SqliteParser\Ast\Expression\ColumnReference(
+                $parts[0] ?? '',
+                quoted: $quoted[0] ?? false,
+            );
     }
 
     private static function reducePostfixOp(\Phplrt\Parser\Context $ctx, mixed $children): mixed

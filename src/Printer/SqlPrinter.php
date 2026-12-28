@@ -739,9 +739,16 @@ final class SqlPrinter
 
     private function renderColumnReference(ColumnReference $ref): string
     {
-        $name = $this->ident($ref->name);
-        if ($ref->table !== null) {
-            return $this->ident($ref->table) . '.' . $name;
+        $name = $ref->quoted
+            ? $this->quotedIdent($ref->name)
+            : $this->ident($ref->name);
+
+        if (null !== $ref->table) {
+            $table = $ref->tableQuoted
+                ? $this->quotedIdent($ref->table)
+                : $this->ident($ref->table);
+
+            return $table . '.' . $name;
         }
 
         return $name;
@@ -1291,5 +1298,10 @@ final class SqlPrinter
         }
 
         return '"' . str_replace('"', '""', $name) . '"';
+    }
+
+    private function quotedIdent(string $name): string
+    {
+        return '"' . \str_replace('"', '""', $name) . '"';
     }
 }
