@@ -7,17 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Statement;
 
 /**
- * Инструкция CREATE TABLE.
- *
- * Поддерживает формы:
- *
- *   CREATE [TEMP|TEMPORARY] TABLE [IF NOT EXISTS] name (
- *       column_def [, column_def]*
- *       [, table_constraint]*
- *   ) [WITHOUT ROWID] [, STRICT]
- *
- *   CREATE TABLE name AS SELECT ...
- *
  * @property-read list<ColumnDefinition> $columns
  * @property-read list<TableConstraint>  $tableConstraints
  */

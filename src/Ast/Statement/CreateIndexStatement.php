@@ -8,10 +8,6 @@ use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
 /**
- * Инструкция CREATE [UNIQUE] INDEX.
- *
- *   CREATE [UNIQUE] INDEX [IF NOT EXISTS] name ON tbl (columns) [WHERE expr]
- *
  * @property-read list<string> $columns
  */
 final class CreateIndexStatement extends Statement

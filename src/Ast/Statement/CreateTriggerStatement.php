@@ -8,16 +8,6 @@ use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
 /**
- * Инструкция CREATE TRIGGER.
- *
- *   CREATE [TEMP] TRIGGER [IF NOT EXISTS] name
- *       [BEFORE|AFTER|INSTEAD OF]
- *       { INSERT | UPDATE [OF cols] | DELETE }
- *       ON table
- *       [FOR EACH ROW]
- *       [WHEN expr]
- *       BEGIN statements END
- *
  * @property-read list<string>    $updateOf
  * @property-read list<Statement> $statements
  */

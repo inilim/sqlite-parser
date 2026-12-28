@@ -8,8 +8,6 @@ use Inilim\SqliteParser\Ast\Node;
 use Inilim\SqliteParser\Ast\Statement;
 
 /**
- * Одно CTE: `name [(col1, col2)] AS (subquery)`.
- *
  * @property-read list<string>|null $columns
  */
 final class CommonTableExpression extends Node

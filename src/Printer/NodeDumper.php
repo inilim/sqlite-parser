@@ -9,22 +9,6 @@ use Inilim\SqliteParser\Traversal\NodeChildExtractor;
 use ReflectionObject;
 use ReflectionProperty;
 
-/**
- * Печатает структуру AST в читаемом виде (для отладки).
- *
- * Пример вывода:
- *
- *     Script
- *       statements[0]:
- *         SelectStatement [distinct=false]
- *           columns: ResultColumnList
- *             items[0]: ResultColumn [alias=null]
- *               expression: ColumnReference [name="id", table=null]
- *           from: TableReference [name="users", alias=null]
- *
- * Скалярные свойства узла печатаются в квадратных скобках прямо после
- * имени класса. Дочерние узлы и массивы узлов печатаются с отступом.
- */
 final class NodeDumper
 {
     public function dump(Node $root): string

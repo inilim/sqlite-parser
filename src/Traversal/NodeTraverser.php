@@ -6,17 +6,6 @@ namespace Inilim\SqliteParser\Traversal;
 
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * Обходчик дерева AST с поддержкой нескольких посетителей.
- *
- * Порядок обхода: pre-order (enterNode) → дети → post-order (leaveNode).
- *
- * Пример:
- *
- *     $traverser = new NodeTraverser();
- *     $traverser->addVisitor(new MyVisitor());
- *     $traverser->traverse($script);
- */
 final class NodeTraverser
 {
     /** @var list<NodeVisitor> */

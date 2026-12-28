@@ -8,21 +8,9 @@ use Inilim\SqliteParser\Ast\Node;
 use ReflectionObject;
 use ReflectionProperty;
 
-/**
- * Извлекает прямых детей-узлы заданного узла AST.
- *
- * Все узлы проекта хранят свойства через конструктор как public readonly.
- * Для детей подходят любые значения типа Node, а также массивы, содержащие
- * Node (в том числе вложенные массивы — например, `INSERT ... VALUES ((...), (...))`).
- *
- * Скалярные свойства (string, int, bool, ?int, ассоциативные массивы
- * скаляров) — детьми не считаются и в обходе не участвуют.
- */
 final class NodeChildExtractor
 {
     /**
-     * Возвращает список прямых дочерних узлов.
-     *
      * @return list<Node>
      */
     public static function children(Node $node): array
@@ -41,9 +29,6 @@ final class NodeChildExtractor
         return $result;
     }
 
-    /**
-     * Проверяет, содержит ли значение хотя бы один Node (на любой глубине).
-     */
     public static function hasNodes(mixed $value): bool
     {
         if ($value instanceof Node) {

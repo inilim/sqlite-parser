@@ -77,13 +77,6 @@ use Inilim\SqliteParser\Ast\Statement\WindowSpecification;
 use Inilim\SqliteParser\Ast\Statement\WithClause;
 
 /**
- * Собирает из AST обратно SQL-строку.
- *
- * Пример:
- *
- *     $printer = new SqlPrinter();
- *     $sql = $printer->print($script); // "SELECT id FROM users"
- *
  * @api
  */
 final class SqlPrinter
@@ -850,7 +843,8 @@ final class SqlPrinter
         // Если операнд — более слабое выражение (binary/unary/логические
         // постфиксы), нужно обернуть его в скобки, чтобы при повторном разборе
         // получался тот же AST.
-        if ($c->expression instanceof BinaryOperation
+        if (
+            $c->expression instanceof BinaryOperation
             || $c->expression instanceof UnaryOperation
             || $c->expression instanceof BetweenExpression
             || $c->expression instanceof IsNullExpression

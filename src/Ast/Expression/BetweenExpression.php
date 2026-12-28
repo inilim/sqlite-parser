@@ -6,11 +6,6 @@ namespace Inilim\SqliteParser\Ast\Expression;
 
 use Inilim\SqliteParser\Ast\Expression;
 
-/**
- * Выражение BETWEEN:
- *   `expr BETWEEN lower AND upper`     (not=false)
- *   `expr NOT BETWEEN lower AND upper` (not=true)
- */
 final class BetweenExpression extends Expression
 {
     public function __construct(

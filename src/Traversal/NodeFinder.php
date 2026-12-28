@@ -6,22 +6,6 @@ namespace Inilim\SqliteParser\Traversal;
 
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * Поиск узлов в дереве AST по классу либо произвольному условию.
- *
- * Примеры:
- *
- *     // Все ссылки на колонки:
- *     $finder = new NodeFinder(ColumnReference::class);
- *     $columns = $finder->findAll($script);
- *
- *     // Первая ссылка на колонку "id":
- *     $finder = new NodeFinder(
- *         static fn(Node $n): bool
- *             => $n instanceof ColumnReference && $n->name === 'id'
- *     );
- *     $idRef = $finder->findFirst($script);
- */
 final class NodeFinder
 {
     /** @var \Closure(Node): bool */

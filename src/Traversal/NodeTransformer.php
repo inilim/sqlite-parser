@@ -8,49 +8,6 @@ use Inilim\SqliteParser\Ast\Node;
 use ReflectionObject;
 use ReflectionProperty;
 
-/**
- * Трансформер деревьев AST.
- *
- * Пользователь передаёт замыкание `fn(Node $node): ?Node`. Возвращаемое значение:
- *
- *   - тот же самый инстанс `$node` — узел не изменяется;
- *   - другой `Node`                — узел заменяется на новый;
- *   - `null`                        — узел удаляется. Для nullable-свойств
- *                                     он становится `null`, для массивов —
- *                                     элемент выпадает из списка. Удаление
- *                                     обязательного (non-nullable) свойства
- *                                     бросает \LogicException — в этом случае
- *                                     нужно удалять родительский узел целиком.
- *
- * Обход post-order: сначала трансформируются дети, потом сам узел. Это
- * позволяет безопасно переписывать и удалять глубоко вложенные узлы без потери
- * контекста.
- *
- * Примеры:
- *
- *     // Удалить все звёздочки из дерева:
- *     $t = new NodeTransformer(
- *         static fn(Node $n): ?Node
- *             => $n instanceof Star ? null : $n
- *     );
- *     $newScript = $t->transform($script);
- *
- *     // Переименовать все ссылки на колонку "old" в "new":
- *     $t = new NodeTransformer(
- *         static fn(Node $n): Node
- *             => $n instanceof ColumnReference && $n->name === 'old'
- *                 ? NodeCloner::with($n, ['name' => 'new'])
- *                 : $n
- *     );
- *
- *     // Удалить WHERE-условие из SelectStatement:
- *     $t = new NodeTransformer(
- *         static fn(Node $n): ?Node
- *             => $n instanceof SelectStatement && $n->where !== null
- *                 ? NodeCloner::with($n, ['where' => null])
- *                 : $n
- *     );
- */
 final class NodeTransformer
 {
     /** @var \Closure(Node): ?Node */

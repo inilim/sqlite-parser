@@ -7,21 +7,6 @@ namespace Inilim\SqliteParser\Resolver;
 use Inilim\SqliteParser\Ast\Script;
 use Inilim\SqliteParser\Ast\Statement\CreateTableStatement;
 
-/**
- * Схема, заданная массивом: имя таблицы → список колонок.
- *
- * Может быть построена вручную (передачей массива в конструктор) либо из
- * разобранных `CREATE TABLE`-инструкций:
- *
- *     $schema = new ArraySchema([
- *         'users' => ['id', 'name', 'email'],
- *     ]);
- *
- *     // либо из скрипта:
- *     $schema = ArraySchema::fromScript($parser->parse($createSql));
- *
- * Схема иммутабельна: метод {@see self::addTable()} возвращает новый экземпляр.
- */
 final class ArraySchema implements SchemaProvider
 {
     /** @var array<string, list<string>> */
@@ -36,8 +21,6 @@ final class ArraySchema implements SchemaProvider
     }
 
     /**
-     * Строит схему по списку `CREATE TABLE`-инструкций.
-     *
      * @param list<CreateTableStatement> $statements
      */
     public static function fromCreateStatements(array $statements): self
@@ -54,10 +37,6 @@ final class ArraySchema implements SchemaProvider
         return new self($tables);
     }
 
-    /**
-     * Строит схему из разобранного SQL-скрипта, извлекая из него все
-     * `CREATE TABLE`-инструкции (остальные игнорируются).
-     */
     public static function fromScript(Script $script): self
     {
         $createStatements = [];
@@ -76,8 +55,6 @@ final class ArraySchema implements SchemaProvider
     }
 
     /**
-     * Возвращает новый экземпляр схемы с добавленной/заменённой таблицей.
-     *
      * @param list<string> $columns
      */
     public function addTable(string $tableName, array $columns): self

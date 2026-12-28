@@ -8,34 +8,9 @@ use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Expression\BinaryOperation;
 use Phplrt\Contracts\Lexer\TokenInterface;
 
-/**
- * Утилиты для редукторов PP3-грамматики.
- *
- * phplrt возвращает результат повторения `(Rule() Op())*` в одной из нескольких
- * форм, которая зависит от количества итераций и внутреннего устройства парсера:
- *
- *   flat:        [op1, value1, op2, value2, ...]
- *   nested:      [[op1, value1], [op2, value2], ...]
- *   flat-inner:  [op, value]                 (ровно одна итерация)
- *   value-list:  [value1, value2, ...]        (когда оператор выброшен через ::T_X::)
- *
- * {@see self::normalizeRepeat()} рекурсивно «выпрямляет» все эти формы в
- * плоский массив, а {@see self::foldLeftBinaryChain()} сворачивает результат
- * в левоассоциативную цепочку BinaryOperation.
- *
- * Редуктор должен передавать в foldLeftBinaryChain **всё** содержимое
- * `$children` начиная с индекса 1 (через `\array_slice($children, 1)`), а не
- * только `$children[1]` — иначе при полностью «плоском» результате повтора
- * (например, `[left, op, value, op, value]`) теряется всё, кроме первого
- * элемента.
- */
 final class Reducers
 {
     /**
-     * Рекурсивно «выпрямляет» произвольную форму результата повтора в
-     * плоский массив листьев. Массивы разворачиваются на любую глубину,
-     * скаляры и объекты (Tokens, Closures, AST-узлы) сохраняются как есть.
-     *
      * @return list<mixed>
      */
     public static function normalizeRepeat(mixed $rest): array
@@ -64,16 +39,6 @@ final class Reducers
         return $flat;
     }
 
-    /**
-     * Снимает обрамляющие кавычки с идентификатора SQLite.
-     *
-     * Поддерживаются формы:
-     *   - `"double quoted"` (с раскрытием `""` -> `"`);
-     *   - `` `backtick quoted` `` (с раскрытием ``` `` ``` -> `` ` ``);
-     *   - `[bracket quoted]`.
-     *
-     * Если кавычек нет — строка возвращается как есть.
-     */
     public static function unquoteIdentifier(string $raw): string
     {
         if (\str_starts_with($raw, '"') && \str_ends_with($raw, '"')) {
@@ -92,20 +57,6 @@ final class Reducers
     }
 
     /**
-     * Сворачивает левоассоциативную цепочку в дерево BinaryOperation.
-     *
-     * Поддерживает два режима:
-     *
-     * 1. **Пары op/value** (для Comparison / Additive / Multiplicative):
-     *    `[op1, value1, op2, value2, ...]`, где op — TokenInterface или
-     *    строка (результат `CompareOp`/`AddOp`/`MulOp`). Параметр
-     *    `$defaultOperator` должен быть null.
-     *
-     * 2. **Список значений** (для OrExpr / AndExpr, где оператор выбрасывается
-     *    через `::T_OR::` / `::T_AND::`): `[value1, value2, ...]`, все value —
-     *    Expression. Параметр `$defaultOperator` задаёт оператор (`'OR'` /
-     *    `'AND'`).
-     *
      * @param ?string $defaultOperator Если задан — все элементы считаются
      *                                 значениями (без оператора в потоке);
      *                                 иначе — парами [op, value].
