@@ -3,7 +3,7 @@
 //
 // Приоритеты (по возрастанию):
 //   OR < AND < NOT < Comparison(= <> != < <= > >=)
-//      < Additive(+ -) < Multiplicative(* / %)
+//      < Additive(+ -) < Multiplicative(* / %) 
 //      < Concat(||) < Unary(+ - ~) < Primary
 //
 // ВАЖНО: во всех редукторах OrExpr / AndExpr / Comparison / Additive /
@@ -330,7 +330,11 @@ FrameSpec
             end: $bounds[1] ?? null,
         );
     }
-    : (<T_ROWS> | <T_RANGE>) FrameBound() (::T_AND:: FrameBound())?
+    : (<T_ROWS> | <T_RANGE>)
+      (
+          ::T_BETWEEN:: FrameBound() ::T_AND:: FrameBound()
+        | FrameBound()
+      )
     ;
 
 FrameBound

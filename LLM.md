@@ -234,7 +234,9 @@ Base classes (all in `Inilim\SqliteParser\Ast`):
 - `$columns`: `list<ResultColumn>`; `$joins`: `list<JoinClause>`;
   `$orderBy`: `list<OrderBy>|null`;
   `$limit`: `array{limit:int, offset:?int}|null` — **integers only**, not
-  expressions.
+  expressions. Both `LIMIT count OFFSET offset` and the SQLite comma form
+  `LIMIT offset, count` are parsed into this array shape (comma form yields
+  `limit=count`, `offset=offset`).
 - `distinct=true` for `SELECT DISTINCT`; `ALL` is not stored (default false).
 - `where`/`having` are plain `Expression`s (no wrapper nodes in the final AST).
 - `WITH` is attached here (or on `CompoundSelect`); DML nodes have no `with`.
@@ -443,6 +445,10 @@ already unpacked into plain arrays/fields.
 
 - **`ResultColumnList`** — `(array $items)` — `list<ResultColumn>`.
 - **`OrderByList`** — `(array $items)` — `list<OrderBy>`.
+- **`LimitClause`** — `(int $limit, ?int $offset = null)`. Internal barrier for
+  `LIMIT ... [OFFSET ...]` / `LIMIT offset, count`; prints
+  `LIMIT count [OFFSET offset]`. Unpacked into the `$limit` array in
+  `SelectStatement`/`CompoundSelect`.
 - **`AssignmentList`** — `(array $items)` — `list<Assignment>`.
 - **`IdentListWrapper`** — `(array $items)` — `list<string>`.
 - **`FromClause`** — `(TableReference $base, array $joins = [])` —
@@ -512,7 +518,8 @@ Rendering rules worth knowing:
 - String literals: single quotes, `'` doubled. `NULL` for kind `'null'`.
   Floats via `var_export` (e.g. `1.0`).
 - `DISTINCT` printed when true; `ALL` cannot be reconstructed (not stored).
-- `LIMIT n [OFFSET m]` from the int array shape.
+- `LIMIT n [OFFSET m]` from the int array shape. The SQLite comma form
+  (`LIMIT offset, count`) is normalized to `LIMIT count OFFSET offset`.
 - `PRAGMA name(value)` is normalized to `PRAGMA name = value`.
 - `ATTACH`/`DETACH` print without the optional `DATABASE` keyword;
   `ROLLBACK` prints as `ROLLBACK TRANSACTION`; `RELEASE` as
@@ -548,7 +555,7 @@ final class NodeDumper {
   class name: `SelectStatement [distinct=false]`. Child nodes and arrays of
   nodes print on indented lines (`columns:` / `items[0]: ...`). Strings are
   quoted/escaped; arrays of scalars print as `[0:..., 1:...]`.
-- Accepts `Ast\Node` only — **not** `Ast\Script`; dump statements individually.
+- Accepts `Ast\Node` only — **not `Ast\Script`**; dump statements individually.
 
 ```php
 echo (new NodeDumper())->dump($script->statements[0]);
@@ -772,12 +779,14 @@ $dropWhere = new NodeTransformer(
 - `BETWEEN`, `IN` (list and subquery), `IS [NOT] NULL`, `LIKE`, `GLOB`.
 - Scalar subqueries; derived tables in FROM (with alias and column aliases).
 - JOIN forms: `NATURAL`, `INNER`, `LEFT`, `RIGHT`, `FULL`, `CROSS`, `ON`, `USING`.
-- `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `OFFSET` (int literals).
+- `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `OFFSET` (int literals;
+  both `LIMIT count OFFSET offset` and the SQLite comma form
+  `LIMIT offset, count` are accepted).
 - `DISTINCT` / `ALL`.
 - Compound selects: `UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`.
 - CTEs: `WITH [RECURSIVE]` (on SELECT / compound SELECT only).
-- Window functions: `OVER (PARTITION BY ... ORDER BY ... ROWS/RANGE ...)` and
-  named windows (`OVER w`).
+- Window functions: `OVER (PARTITION BY ... ORDER BY ... ROWS/RANGE ...)`
+  including `BETWEEN ... AND ...` frame bounds, and named windows (`OVER w`).
 
 ### DML
 - `INSERT`: `OR REPLACE|IGNORE|ABORT|FAIL|ROLLBACK`; multi-row `VALUES`;
@@ -832,7 +841,9 @@ Parser limitations:
 3. Parameterized CAST types (`CAST(x AS VARCHAR(10))`) are not supported —
    single type word only.
 4. `WITH ... INSERT/UPDATE/DELETE` is not parsed (DML nodes have no `with`).
-5. `LIMIT`/`OFFSET` accept integer literals only (AST stores ints).
+5. `LIMIT`/`OFFSET` accept integer literals only (AST stores ints); both
+   `LIMIT count OFFSET offset` and the comma form `LIMIT offset, count` are
+   accepted, and the printer normalizes to the `OFFSET` form.
 6. `UPDATE ... FROM` (join-update) is not supported.
 7. `LIKE ... ESCAPE ...` is not supported.
 8. Syntactic parsing only — no semantic/type/schema validation.
@@ -1000,7 +1011,7 @@ src/
     Statement.php            abstract statement base
     Expression.php           abstract expression base
     Expression/              16 expression nodes (§4.1)
-    Statement/               18 statements + 31 clause/helper nodes (§4.2–4.4)
+    Statement/               18 statements + 32 clause/helper nodes (§4.2–4.4)
   Grammar/Reducers.php       PP3 reducer utilities (§11)
   Parser/
     Parser.php               string wrapper (§3.1)

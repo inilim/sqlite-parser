@@ -11,7 +11,8 @@ Target SQLite dialect: **SQLite 3.54.\***.
 
 ## Requirements
 
-- PHP 8.1 or newer (the AST uses `readonly` properties and modern type syntax).
+- PHP 8.4 or newer (see `composer.json`; the AST uses `readonly` properties and
+  modern type syntax).
 - Composer.
 
 ## Installation
@@ -371,12 +372,13 @@ Implemented areas:
 - Subqueries.
 - `JOIN` forms, including `NATURAL`, `INNER`, `LEFT`, `RIGHT`, `FULL`,
   `CROSS`, `ON`, and `USING`.
-- `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `OFFSET`.
+- `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `OFFSET`, including the
+  SQLite comma form `LIMIT offset, count`.
 - `DISTINCT` and `ALL`.
 - Compound selects: `UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`.
 - CTEs: `WITH [RECURSIVE]`.
 - Window functions: `OVER (PARTITION BY ... ORDER BY ... ROWS/RANGE ...)`
-  and named windows.
+  (including `BETWEEN ... AND ...` frame bounds) and named windows (`OVER w`).
 
 ### DML
 

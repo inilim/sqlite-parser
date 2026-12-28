@@ -53,6 +53,7 @@ use Inilim\SqliteParser\Ast\Statement\InsertStatement;
 use Inilim\SqliteParser\Ast\Statement\InsertValuesBody;
 use Inilim\SqliteParser\Ast\Statement\JoinClause;
 use Inilim\SqliteParser\Ast\Statement\JoinConstraint;
+use Inilim\SqliteParser\Ast\Statement\LimitClause;
 use Inilim\SqliteParser\Ast\Statement\OrderBy;
 use Inilim\SqliteParser\Ast\Statement\OrderByList;
 use Inilim\SqliteParser\Ast\Statement\PragmaStatement;
@@ -80,6 +81,8 @@ use Inilim\SqliteParser\Ast\Statement\WithClause;
  *
  *     $printer = new SqlPrinter();
  *     $sql = $printer->print($script); // "SELECT id FROM users"
+ *
+ * @api
  */
 final class SqlPrinter
 {
@@ -294,6 +297,7 @@ final class SqlPrinter
             $node instanceof AssignmentList => $this->renderList($node->items),
             $node instanceof OrderBy => $this->renderOrderBy($node),
             $node instanceof OrderByList => $this->renderList($node->items),
+            $node instanceof LimitClause => $this->renderLimitClause($node),
             $node instanceof ResultColumn => $this->renderResultColumn($node),
             $node instanceof ResultColumnList => $this->renderList($node->items),
             $node instanceof ReturningClause => 'RETURNING ' . $this->renderList($node->columns),
@@ -925,6 +929,16 @@ final class SqlPrinter
         $sql = $this->render($o->expression);
         if ($o->desc) {
             $sql .= ' DESC';
+        }
+
+        return $sql;
+    }
+
+    private function renderLimitClause(LimitClause $l): string
+    {
+        $sql = 'LIMIT ' . $l->limit;
+        if ($l->offset !== null) {
+            $sql .= ' OFFSET ' . $l->offset;
         }
 
         return $sql;
