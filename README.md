@@ -382,7 +382,8 @@ Implemented areas:
 - `JOIN` forms, including `NATURAL`, `INNER`, `LEFT`, `RIGHT`, `FULL`,
   `CROSS`, `ON`, and `USING`.
 - `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `OFFSET`, including the
-  SQLite comma form `LIMIT offset, count`.
+  SQLite comma form `LIMIT offset, count` and signed integer limits such as
+  `LIMIT -1` (negative limit means no limit).
 - `DISTINCT` and `ALL`.
 - Compound selects: `UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`.
 - CTEs: `WITH [RECURSIVE]`.

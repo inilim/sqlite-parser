@@ -18,6 +18,7 @@ use PHPUnit\Framework\TestCase;
  * Покрывают:
  *   - заполнение `$statement->limit` массивом `['limit' => int, 'offset' => ?int]`;
  *   - обе формы SQLite: `LIMIT count OFFSET offset` и `LIMIT offset, count`;
+ *   - отрицательные и положительно-знаковые целочисленные LIMIT/OFFSET;
  *   - составные SELECT, подзапросы, INSERT ... SELECT, VIEW, EXPLAIN;
  *   - отсутствие «протекания» LIMIT на соседние инструкции;
  *   - hex/bin integer literals.
@@ -61,6 +62,15 @@ final class LimitClauseTest extends TestCase
         self::assertNotNull($stmt->orderBy);
     }
 
+    public function testReportedNegativeLimitQueryIsParsed(): void
+    {
+        $stmt = $this->parseSelect('SELECT id FROM users ORDER BY id LIMIT -1');
+
+        self::assertSame(['limit' => -1, 'offset' => null], $stmt->limit);
+        self::assertNotNull($stmt->orderBy);
+        self::assertCount(1, $stmt->orderBy);
+    }
+
     /**
      * @dataProvider provideLimitForms
      *
@@ -86,6 +96,26 @@ final class LimitClauseTest extends TestCase
         yield 'comma form standard' => ['SELECT * FROM t LIMIT 20, 10', ['limit' => 10, 'offset' => 20]];
         yield 'comma form no spaces' => ['SELECT * FROM t LIMIT 20,10', ['limit' => 10, 'offset' => 20]];
         yield 'comma form limit zero' => ['SELECT * FROM t LIMIT 5, 0', ['limit' => 0, 'offset' => 5]];
+        yield 'negative limit' => [
+            'SELECT id FROM users ORDER BY id LIMIT -1',
+            ['limit' => -1, 'offset' => null],
+        ];
+        yield 'negative limit with offset' => [
+            'SELECT * FROM t LIMIT -1 OFFSET 5',
+            ['limit' => -1, 'offset' => 5],
+        ];
+        yield 'comma negative limit' => [
+            'SELECT * FROM t LIMIT 20, -1',
+            ['limit' => -1, 'offset' => 20],
+        ];
+        yield 'negative hex limit' => [
+            'SELECT * FROM t LIMIT -0x10',
+            ['limit' => -16, 'offset' => null],
+        ];
+        yield 'positive limit sign' => [
+            'SELECT * FROM t LIMIT +10',
+            ['limit' => 10, 'offset' => null],
+        ];
         yield 'lowercase keywords' => ['select * from t limit 10 offset 5', ['limit' => 10, 'offset' => 5]];
         yield 'mixed case comma' => ['SELECT * FROM t LiMiT 2, 3', ['limit' => 3, 'offset' => 2]];
         yield 'with distinct' => ['SELECT DISTINCT a FROM t LIMIT 3', ['limit' => 3, 'offset' => null]];

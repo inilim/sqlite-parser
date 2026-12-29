@@ -52,7 +52,6 @@ final class RejectInvalidLimitWindowTest extends TestCase
         yield 'limit offset then extra offset' => ['SELECT * FROM t LIMIT 10 OFFSET 5 OFFSET 6'];
         yield 'limit extra int' => ['SELECT * FROM t LIMIT 10 20'];
         yield 'offset without limit' => ['SELECT * FROM t OFFSET 5'];
-        yield 'limit comma negative' => ['SELECT * FROM t LIMIT 10, -5'];
         yield 'over without target' => ['SELECT SUM(x) OVER FROM t'];
         yield 'over numeric target' => ['SELECT SUM(x) OVER 123 FROM t'];
         yield 'over bare at end' => ['SELECT SUM(x) OVER'];
@@ -88,6 +87,10 @@ final class RejectInvalidLimitWindowTest extends TestCase
         yield 'limit offset' => ['SELECT * FROM t LIMIT 10 OFFSET 5'];
         yield 'limit comma' => ['SELECT * FROM t LIMIT 20, 10'];
         yield 'limit comma no spaces' => ['SELECT * FROM t LIMIT 20,10'];
+        yield 'negative limit' => ['SELECT * FROM t LIMIT -1'];
+        yield 'negative limit with offset' => ['SELECT * FROM t LIMIT -1 OFFSET 5'];
+        yield 'comma negative limit' => ['SELECT * FROM t LIMIT 20, -1'];
+        yield 'negative hex limit' => ['SELECT * FROM t LIMIT -0x10'];
         yield 'limit lowercase' => ['select * from t limit 10 offset 5'];
         yield 'limit hex' => ['SELECT * FROM t LIMIT 0x10'];
         yield 'limit binary offset hex' => ['SELECT * FROM t LIMIT 0b1010 OFFSET 0x2'];

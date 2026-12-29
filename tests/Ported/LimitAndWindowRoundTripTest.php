@@ -72,6 +72,26 @@ final class LimitAndWindowRoundTripTest extends TestCase
             'SELECT 1 UNION ALL SELECT 2 LIMIT 20, 10',
             'SELECT 1 UNION ALL SELECT 2 LIMIT 10 OFFSET 20',
         ];
+        yield 'negative limit' => [
+            'SELECT id FROM users ORDER BY id LIMIT -1',
+            'SELECT id FROM users ORDER BY id LIMIT -1',
+        ];
+        yield 'negative limit and offset' => [
+            'SELECT id FROM users ORDER BY id LIMIT -1 OFFSET 5',
+            'SELECT id FROM users ORDER BY id LIMIT -1 OFFSET 5',
+        ];
+        yield 'comma negative limit normalized' => [
+            'SELECT id FROM users ORDER BY name LIMIT 20, -1',
+            'SELECT id FROM users ORDER BY name LIMIT -1 OFFSET 20',
+        ];
+        yield 'negative hex limit normalized' => [
+            'SELECT 1 LIMIT -0x10',
+            'SELECT 1 LIMIT -16',
+        ];
+        yield 'positive limit sign normalized' => [
+            'SELECT 1 LIMIT +10',
+            'SELECT 1 LIMIT 10',
+        ];
         yield 'hex limit normalized' => [
             'SELECT 1 LIMIT 0x10',
             'SELECT 1 LIMIT 16',
