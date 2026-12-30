@@ -7,13 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * Инструкция DELETE.
- *
- * Поддерживает формы:
- *
- *   DELETE FROM tbl [WHERE expr] [RETURNING ...]
- */
 final class DeleteStatement extends Statement
 {
     public function __construct(

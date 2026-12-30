@@ -7,11 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Node;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * Тело триггера `BEGIN ... END` — список инструкций.
- *
- * @property-read list<Statement> $statements
- */
 final class TriggerBody extends Node
 {
     /**

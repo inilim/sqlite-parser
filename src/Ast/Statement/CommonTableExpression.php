@@ -7,9 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Node;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * @property-read list<string>|null $columns
- */
 final class CommonTableExpression extends Node
 {
     /**

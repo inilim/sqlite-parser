@@ -6,11 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * Инструкция DETACH.
- *
- *   DETACH [DATABASE] schema-name
- */
 final class DetachStatement extends Statement
 {
     public function __construct(

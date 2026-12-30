@@ -125,7 +125,6 @@ final class ColumnResolver
 
     /**
      * @param array<string, list<string>> $inheritedSchema
-     *
      * @return list<string>
      */
     private function resolveCreateView(CreateViewStatement $view, array $inheritedSchema): array

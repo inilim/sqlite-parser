@@ -1,4 +1,22 @@
 IntLiteral
-    -> { return new \Inilim\SqliteParser\Ast\Expression\Literal((int) $children->value, 'int'); }
+    -> {
+        $raw = (string) $children->value;
+
+        if (\str_starts_with($raw, '0x') || \str_starts_with($raw, '0X')) {
+            return new \Inilim\SqliteParser\Ast\Expression\Literal(
+                (int) \hexdec(\substr($raw, 2)),
+                'int',
+            );
+        }
+
+        if (\str_starts_with($raw, '0b') || \str_starts_with($raw, '0B')) {
+            return new \Inilim\SqliteParser\Ast\Expression\Literal(
+                (int) \bindec(\substr($raw, 2)),
+                'int',
+            );
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\Literal((int) $raw, 'int');
+    }
     : <T_INT>
     ;

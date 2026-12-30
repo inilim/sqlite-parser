@@ -7,7 +7,7 @@ namespace Inilim\SqliteParser\Resolver;
 interface SchemaProvider
 {
     /**
-     * @return list<string>|null `null`, если таблица неизвестна.
+     * @return list<string>|null
      */
     public function getTableColumns(string $tableName): ?array;
 }

@@ -6,12 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * Ссылка на внешнюю таблицу (для FOREIGN KEY в CREATE TABLE).
- *
- * @property-read list<string>|null $columns
- * @property-read list<string>|null $localColumns
- */
 final class ForeignKeyClause extends Node
 {
     /**

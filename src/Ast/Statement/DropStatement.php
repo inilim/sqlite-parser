@@ -6,11 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * Инструкция DROP {TABLE|INDEX|VIEW|TRIGGER} [IF EXISTS] name.
- *
- * $objectType — 'TABLE', 'INDEX', 'VIEW' или 'TRIGGER'.
- */
 final class DropStatement extends Statement
 {
     public function __construct(

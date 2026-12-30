@@ -6,14 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * FROM-секция SELECT: базовый источник + список JOIN-ов.
- *
- * Внутренний узел. В {@see SelectStatement} раскладывается на поля
- * `from` (базовая таблица) и `joins` (список {@see JoinClause}).
- *
- * @property-read list<JoinClause> $joins
- */
 final class FromClause extends Node
 {
     /**

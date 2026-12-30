@@ -7,19 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Node;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * Ссылка на таблицу или производную таблицу (derived table) в FROM-секции.
- *
- * Примеры:
- *   - `users`                       → name='users', alias=null
- *   - `users AS u`                  → name='users', alias='u'
- *   - `(SELECT ...) AS t`           → subquery=SelectStatement, alias='t'
- *   - `(SELECT ...) AS t (a, b)`    → subquery=SelectStatement, alias='t', columnAliases=['a','b']
- *
- * Одно из полей $name или $subquery должно быть задано.
- *
- * @property-read list<string>|null $columnAliases
- */
 final class TableReference extends Node
 {
     /**

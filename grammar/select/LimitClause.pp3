@@ -14,71 +14,61 @@ LimitClause
         };
         $collect($children);
 
-        $hasComma = false;
-        $rawInts = [];
-        $pendingSign = '';
+        $expressions = [];
+        $isComma = false;
 
         foreach ($flat as $item) {
-            if (!$item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                if (',' === (string) $item->value) {
+                    $isComma = true;
+                }
                 continue;
             }
-            $value = (string) $item->value;
-
-            if ('+' === $value || '-' === $value) {
-                $pendingSign = $value;
-                continue;
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $expressions[] = $item;
             }
-
-            if ($value === ',') {
-                $hasComma = true;
-                $pendingSign = '';
-                continue;
-            }
-            if (\strtoupper($value) === 'OFFSET') {
-                $pendingSign = '';
-                continue;
-            }
-
-            $rawInts[] = $pendingSign . $value;
-            $pendingSign = '';
         }
 
-        $toInt = static function (string $raw): int {
-            $sign = 1;
-            if (\str_starts_with($raw, '-')) {
-                $sign = -1;
-                $raw = \substr($raw, 1);
-            } elseif (\str_starts_with($raw, '+')) {
-                $raw = \substr($raw, 1);
+        $normalize = static function (
+            \Inilim\SqliteParser\Ast\Expression $expression
+        ): int|\Inilim\SqliteParser\Ast\Expression {
+            if ($expression instanceof \Inilim\SqliteParser\Ast\Expression\Literal
+                && 'int' === $expression->kind
+            ) {
+                return (int) $expression->value;
             }
 
-            if (\str_starts_with($raw, '0x') || \str_starts_with($raw, '0X')) {
-                $value = (int) \hexdec(\substr($raw, 2));
-            } elseif (\str_starts_with($raw, '0b') || \str_starts_with($raw, '0B')) {
-                $value = (int) \bindec(\substr($raw, 2));
-            } else {
-                $value = (int) $raw;
+            if ($expression instanceof \Inilim\SqliteParser\Ast\Expression\UnaryOperation
+                && ('-' === $expression->operator || '+' === $expression->operator)
+                && $expression->operand instanceof \Inilim\SqliteParser\Ast\Expression\Literal
+                && 'int' === $expression->operand->kind
+            ) {
+                $value = (int) $expression->operand->value;
+
+                return '-' === $expression->operator ? -$value : $value;
             }
 
-            return $sign * $value;
+            return $expression;
         };
 
-        $first = isset($rawInts[0]) ? $toInt($rawInts[0]) : 0;
-        $second = isset($rawInts[1]) ? $toInt($rawInts[1]) : null;
+        $limit = isset($expressions[0]) ? $normalize($expressions[0]) : 0;
+        $offset = null;
 
-        if ($hasComma) {
-            // SQLite: LIMIT offset, count
-            $offset = $first;
-            $limit = $second ?? 0;
-        } else {
-            // LIMIT count [OFFSET offset]
-            $limit = $first;
-            $offset = $second;
+        if (isset($expressions[1])) {
+            if ($isComma) {
+                // SQLite: LIMIT offset, count
+                $offset = $limit;
+                $limit = $normalize($expressions[1]);
+            } else {
+                $offset = $normalize($expressions[1]);
+            }
         }
 
         return new \Inilim\SqliteParser\Ast\Statement\LimitClause($limit, $offset);
     }
-    : ::T_LIMIT:: (<T_MINUS> | <T_PLUS>)? <T_INT> <T_OFFSET> (<T_MINUS> | <T_PLUS>)? <T_INT>
-    | ::T_LIMIT:: (<T_MINUS> | <T_PLUS>)? <T_INT> <T_COMMA> (<T_MINUS> | <T_PLUS>)? <T_INT>
-    | ::T_LIMIT:: (<T_MINUS> | <T_PLUS>)? <T_INT>
+    : ::T_LIMIT:: Expression()
+      (
+          <T_OFFSET> Expression()
+        | <T_COMMA> Expression()
+      )?
     ;

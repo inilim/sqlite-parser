@@ -4,19 +4,16 @@ declare(strict_types=1);
 
 namespace Inilim\SqliteParser\Ast\Statement;
 
+use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * @property-read list<SelectStatement> $selects
- * @property-read list<string>          $operators
- */
 final class CompoundSelect extends Statement
 {
     /**
      * @param list<SelectStatement> $selects
      * @param list<string>          $operators
      * @param list<OrderBy>|null    $orderBy
-     * @param array{limit:int,offset:?int}|null $limit
+     * @param array{limit:int|Expression,offset:int|Expression|null}|null $limit
      */
     public function __construct(
         public readonly array $selects,

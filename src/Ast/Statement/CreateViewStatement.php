@@ -6,13 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * Инструкция CREATE [TEMP] VIEW.
- *
- *   CREATE [TEMP|TEMPORARY] VIEW [IF NOT EXISTS] name [(columns)] AS select
- *
- * @property-read list<string>|null $columns
- */
 final class CreateViewStatement extends Statement
 {
     /**

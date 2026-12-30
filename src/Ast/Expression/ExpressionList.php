@@ -6,9 +6,6 @@ namespace Inilim\SqliteParser\Ast\Expression;
 
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * @property-read list<\Inilim\SqliteParser\Ast\Expression> $items
- */
 final class ExpressionList extends Node
 {
     /**

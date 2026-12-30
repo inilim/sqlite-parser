@@ -9,8 +9,6 @@ use Inilim\SqliteParser\Ast\Expression\BinaryOperation;
 use Phplrt\Contracts\Lexer\TokenInterface;
 
 /**
- * Вспомогательные операции для редукторов грамматики.
- *
  * @internal
  */
 final class Reducers
@@ -61,9 +59,6 @@ final class Reducers
         return $raw;
     }
 
-    /**
-     * Проверяет, что сырой токен идентификатора был заключён в двойные кавычки.
-     */
     public static function isDoubleQuotedIdentifier(string $raw): bool
     {
         $length = \strlen($raw);
@@ -73,11 +68,6 @@ final class Reducers
             && '"' === $raw[$length - 1];
     }
 
-    /**
-     * @param ?string $defaultOperator Если задан — все элементы считаются
-     *                                 значениями (без оператора в потоке);
-     *                                 иначе — парами [op, value].
-     */
     public static function foldLeftBinaryChain(
         Expression $left,
         mixed $rest,

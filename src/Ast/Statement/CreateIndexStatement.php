@@ -7,9 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * @property-read list<string> $columns
- */
 final class CreateIndexStatement extends Statement
 {
     /**

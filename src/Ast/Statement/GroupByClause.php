@@ -7,11 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * Секция GROUP BY в SELECT.
- *
- * @property-read list<Expression> $expressions
- */
 final class GroupByClause extends Node
 {
     /**

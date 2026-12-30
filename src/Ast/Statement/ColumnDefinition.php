@@ -6,9 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * @property-read list<ColumnConstraint> $constraints
- */
 final class ColumnDefinition extends Node
 {
     /**

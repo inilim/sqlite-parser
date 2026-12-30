@@ -6,15 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Node;
 
-/**
- * Секция RETURNING в DML-инструкциях.
- *
- *   INSERT ... RETURNING id, name
- *   UPDATE ... RETURNING *
- *   DELETE ... RETURNING id
- *
- * @property-read list<ResultColumn> $columns
- */
 final class ReturningClause extends Node
 {
     /**

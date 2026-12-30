@@ -6,10 +6,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * @property-read list<ColumnDefinition> $columns
- * @property-read list<TableConstraint>  $tableConstraints
- */
 final class CreateTableStatement extends Statement
 {
     /**

@@ -7,21 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * Инструкция UPDATE.
- *
- * Поддерживает формы:
- *
- *   UPDATE [OR REPLACE|IGNORE|ABORT|FAIL|ROLLBACK] tbl
- *       SET col = expr, ...
- *       [WHERE expr]
- *       [RETURNING ...]
- *
- * @property-read list<Assignment> $assignments
- * @property-read ?Expression      $where
- * @property-read ?string          $orAction
- * @property-read ?ReturningClause $returning
- */
 final class UpdateStatement extends Statement
 {
     /**

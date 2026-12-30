@@ -7,9 +7,6 @@ namespace Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * @property-read list<Expression> $list
- */
 final class InExpression extends Expression
 {
     /**

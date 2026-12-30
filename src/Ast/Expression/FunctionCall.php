@@ -6,9 +6,6 @@ namespace Inilim\SqliteParser\Ast\Expression;
 
 use Inilim\SqliteParser\Ast\Expression;
 
-/**
- * @property-read list<Expression> $arguments
- */
 final class FunctionCall extends Expression
 {
     /**

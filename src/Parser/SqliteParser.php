@@ -774,15 +774,13 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
         false,
         false,
         true,
-        true,
         false,
         false,
         false,
         false,
         false,
-        true,
         false,
-        true,
+        false,
         true,
         false,
         false,
@@ -878,6 +876,7 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
         true,
         false,
         true,
+        false,
         false,
         false,
         false,
@@ -2248,28 +2247,22 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
         [
             9 => true,
         ],
-        [
-            9 => true,
-        ],
         null,
         [
-            145 => true,
-            148 => true,
-        ],
-        [
-            127 => true,
+            10 => true,
+            154 => true,
         ],
         [
             10 => true,
         ],
         [
-            9 => true,
+            10 => true,
         ],
         [
             154 => true,
         ],
         [
-            9 => true,
+            154 => true,
         ],
         [
             43 => true,
@@ -2578,6 +2571,9 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
         null,
         [
             152 => true,
+        ],
+        [
+            127 => true,
         ],
         null,
         [
@@ -3054,7 +3050,7 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
                 3,
             ],
             156 => [
-                -509,
+                -508,
             ],
         ],
         4 => [
@@ -3063,60 +3059,60 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
             ],
             96 => [
                 5,
-                269,
-                306,
-                307,
+                267,
+                304,
+                305,
             ],
             43 => [
-                269,
+                267,
             ],
             47 => [
-                306,
+                304,
             ],
             49 => [
-                307,
+                305,
             ],
             50 => [
-                309,
-                389,
-                394,
-                396,
+                307,
+                388,
+                393,
+                395,
             ],
             55 => [
-                422,
+                421,
             ],
             56 => [
-                435,
+                434,
             ],
             75 => [
-                444,
+                443,
             ],
             76 => [
-                465,
+                464,
             ],
             77 => [
-                469,
+                468,
             ],
             28 => [
-                471,
+                470,
             ],
             79 => [
-                471,
+                470,
             ],
             84 => [
-                471,
+                470,
             ],
             85 => [
-                471,
+                470,
             ],
             86 => [
-                496,
+                495,
             ],
             87 => [
-                496,
+                495,
             ],
             88 => [
-                501,
+                500,
             ],
         ],
         13 => [
@@ -3816,34 +3812,34 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
                 -258,
             ],
         ],
-        263 => [
-            148 => [
-                -53,
+        262 => [
+            10 => [
+                263,
             ],
-            145 => [
-                -51,
+            154 => [
+                265,
             ],
         ],
-        273 => [
+        271 => [
             108 => [
+                -273,
+            ],
+            [
+                -274,
+            ],
+            [
                 -275,
             ],
             [
                 -276,
             ],
-            [
+            85 => [
                 -277,
             ],
-            [
-                -278,
-            ],
-            85 => [
-                -279,
-            ],
         ],
-        280 => [
+        278 => [
             45 => [
-                281,
+                279,
             ],
             2 => [
                 5,
@@ -3852,180 +3848,183 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
                 5,
             ],
             46 => [
-                286,
+                284,
             ],
         ],
-        292 => [
+        290 => [
             94 => [
-                -294,
+                -292,
             ],
             47 => [
-                294,
+                292,
             ],
         ],
-        312 => [
+        310 => [
             70 => [
-                -314,
+                -312,
             ],
             [
-                -315,
+                -313,
             ],
         ],
-        321 => [
+        319 => [
             152 => [
-                322,
+                320,
             ],
             11 => [
-                388,
+                387,
             ],
         ],
-        325 => [
+        323 => [
             61 => [
-                326,
+                324,
             ],
             63 => [
-                326,
+                324,
             ],
             65 => [
-                326,
+                324,
             ],
             [
-                326,
+                324,
             ],
             68 => [
-                326,
+                324,
             ],
             129 => [
-                361,
+                359,
             ],
             132 => [
-                361,
+                359,
             ],
         ],
-        330 => [
+        328 => [
             61 => [
-                331,
+                329,
             ],
             66 => [
+                335,
+            ],
+            65 => [
                 337,
             ],
-            65 => [
+            63 => [
                 339,
             ],
-            63 => [
-                341,
-            ],
         ],
-        336 => [
+        334 => [
             85 => [
-                -279,
-            ],
-            110 => [
                 -277,
             ],
-            [
-                -278,
-            ],
-            109 => [
-                -276,
-            ],
-            108 => [
+            110 => [
                 -275,
             ],
+            [
+                -276,
+            ],
+            109 => [
+                -274,
+            ],
+            108 => [
+                -273,
+            ],
         ],
-        348 => [
+        346 => [
             49 => [
-                -350,
+                -348,
             ],
             47 => [
+                -349,
+            ],
+        ],
+        349 => [
+            121 => [
                 -351,
             ],
-        ],
-        351 => [
-            121 => [
-                -353,
-            ],
             [
-                -354,
+                -352,
             ],
             48 => [
+                352,
                 354,
-                356,
             ],
             [
-                358,
+                356,
             ],
         ],
-        370 => [
+        369 => [
             61 => [
-                371,
+                370,
             ],
             16 => [
-                374,
+                373,
             ],
             66 => [
-                375,
+                374,
             ],
             65 => [
-                339,
+                337,
             ],
             46 => [
-                376,
+                375,
             ],
             118 => [
                 150,
             ],
             64 => [
-                343,
+                341,
             ],
         ],
-        381 => [
+        380 => [
             72 => [
-                382,
+                381,
             ],
             154 => [
-                386,
+                385,
             ],
             74 => [
-                -388,
+                -387,
             ],
         ],
-        399 => [
+        398 => [
             114 => [
+                -400,
+            ],
+            [
                 -401,
             ],
             [
                 -402,
             ],
-            [
-                -403,
-            ],
         ],
-        403 => [
+        402 => [
             43 => [
-                -405,
+                -404,
             ],
             47 => [
-                405,
+                404,
             ],
             49 => [
-                -350,
+                -348,
             ],
         ],
-        424 => [
+        423 => [
             57 => [
-                425,
-                428,
+                424,
+                427,
             ],
             [
-                431,
+                430,
             ],
             56 => [
-                433,
+                432,
             ],
         ],
-        437 => [
+        436 => [
             51 => [
+                -438,
+            ],
+            [
                 -439,
             ],
             [
@@ -4034,27 +4033,24 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
             [
                 -441,
             ],
-            [
-                -442,
-            ],
         ],
-        446 => [
+        445 => [
             132 => [
-                447,
+                446,
             ],
             129 => [
-                450,
+                449,
             ],
         ],
-        454 => [
+        453 => [
             139 => [
-                455,
+                454,
             ],
             152 => [
-                463,
+                462,
             ],
         ],
-        456 => [
+        455 => [
             18 => [
                 126,
             ],
@@ -4080,51 +4076,51 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
                 -16,
             ],
             38 => [
-                -458,
+                -457,
             ],
             49 => [
-                -350,
+                -348,
             ],
             148 => [
-                458,
-                460,
+                457,
+                459,
             ],
             145 => [
-                459,
-                462,
+                458,
+                461,
             ],
         ],
-        471 => [
+        470 => [
             79 => [
-                472,
+                471,
             ],
             84 => [
-                483,
+                482,
             ],
             28 => [
-                485,
+                484,
             ],
             [
-                487,
+                486,
             ],
         ],
-        475 => [
+        474 => [
             80 => [
+                -476,
+            ],
+            [
                 -477,
             ],
             [
                 -478,
             ],
-            [
-                -479,
-            ],
         ],
-        496 => [
+        495 => [
             86 => [
-                497,
+                496,
             ],
             [
-                499,
+                498,
             ],
         ],
     ];
@@ -4133,7 +4129,7 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
     private const array PARSER_SEQUENCE_PREDICTION_TABLE = [
         3 => [
             4,
-            -422,
+            -421,
         ],
         5 => [
             -8,
@@ -4304,297 +4300,281 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
             254,
             -36,
         ],
-        260 => [
-            261,
-            -264,
-            264,
-            265,
-            -264,
-            264,
+        259 => [
+            260,
+            39,
+            -263,
         ],
-        266 => [
-            261,
-            -264,
-            264,
-            267,
-            -264,
-            264,
-        ],
-        268 => [
-            261,
-            -264,
-            264,
-        ],
-        [
+        267 => [
             -8,
-            270,
-            -273,
-            279,
+            268,
+            -271,
+            277,
             13,
             -18,
-            280,
-            -290,
-            -305,
+            278,
+            -288,
+            -303,
         ],
-        281 => [
-            282,
+        279 => [
+            280,
             18,
             81,
             25,
-            -285,
+            -283,
         ],
-        289 => [
+        287 => [
             236,
-            290,
+            288,
             -18,
-            291,
-            292,
+            289,
+            290,
         ],
-        294 => [
+        292 => [
+            293,
+            294,
             295,
-            296,
-            297,
             -242,
         ],
-        297 => [
-            298,
-            -302,
-        ],
-        306 => [
-            -8,
-            295,
-            -273,
-            13,
+        295 => [
             296,
-            297,
+            -300,
+        ],
+        304 => [
+            -8,
+            293,
+            -271,
+            13,
+            294,
+            295,
             -209,
             -242,
-            -305,
+            -303,
         ],
         [
             -8,
-            308,
+            306,
             209,
             13,
             -242,
-            -305,
+            -303,
         ],
-        309 => [
-            310,
-            -313,
-            315,
-            -318,
+        307 => [
+            308,
+            -311,
+            313,
+            -316,
             13,
-            321,
+            319,
+        ],
+        320 => [
+            18,
+            -323,
+            25,
+            -381,
         ],
         322 => [
-            18,
-            -325,
-            25,
-            -382,
+            323,
+            -378,
         ],
         324 => [
-            325,
-            -379,
+            -327,
+            328,
         ],
-        326 => [
-            -329,
+        329 => [
             330,
-        ],
-        331 => [
-            332,
-            333,
+            331,
             18,
             19,
             25,
-            -336,
+            -334,
         ],
-        337 => [
-            338,
+        335 => [
+            336,
             18,
             19,
             25,
-            -336,
+            -334,
         ],
-        343 => [
-            344,
+        341 => [
+            342,
             13,
             -18,
-            -347,
+            -345,
+        ],
+        359 => [
+            13,
+            -362,
+            -369,
         ],
         361 => [
-            13,
+            14,
             -364,
-            -370,
         ],
         363 => [
-            14,
-            -366,
-        ],
-        365 => [
             18,
-            264,
-            -368,
+            364,
+            -367,
             25,
         ],
-        371 => [
-            332,
-            333,
+        370 => [
+            330,
+            331,
             -99,
-            -336,
-            -374,
+            -334,
+            -373,
         ],
-        374 => [
+        373 => [
             43,
             156,
-            -336,
+            -334,
         ],
         [
-            338,
-            -336,
+            336,
+            -334,
         ],
-        382 => [
+        381 => [
+            382,
             383,
-            384,
-            -387,
+            -386,
         ],
-        389 => [
-            310,
-            -339,
-            391,
-            -318,
+        388 => [
+            308,
+            -337,
+            390,
+            -316,
             13,
             236,
             13,
             18,
             81,
             25,
-            -394,
+            -393,
         ],
-        394 => [
-            310,
-            -313,
-            395,
-            -318,
+        393 => [
+            308,
+            -311,
+            394,
+            -316,
             13,
             -18,
             26,
             5,
         ],
-        396 => [
-            310,
-            -313,
-            397,
-            -318,
+        395 => [
+            308,
+            -311,
+            396,
+            -316,
             13,
-            -400,
-            403,
+            -399,
+            402,
             236,
             13,
-            -411,
-            -416,
+            -410,
+            -415,
+            415,
+        ],
+        404 => [
+            348,
+            -407,
+        ],
+        415 => [
             416,
-        ],
-        405 => [
-            350,
-            -408,
-        ],
-        416 => [
-            417,
             4,
-            -420,
-            421,
+            -419,
+            420,
             73,
         ],
-        428 => [
+        427 => [
+            425,
+            -430,
+            13,
             426,
-            -431,
-            13,
-            427,
             13,
         ],
-        431 => [
-            432,
-            -431,
-            361,
+        430 => [
+            431,
+            -430,
+            359,
         ],
-        433 => [
-            434,
-            -431,
+        432 => [
+            433,
+            -430,
             13,
         ],
-        435 => [
+        434 => [
+            435,
             436,
-            437,
-            -444,
+            -443,
             13,
         ],
-        444 => [
+        443 => [
+            444,
             445,
-            446,
-            -455,
+            -454,
         ],
-        447 => [
+        446 => [
             14,
-            -450,
+            -449,
         ],
-        450 => [
+        449 => [
             15,
-            -453,
+            -452,
         ],
-        463 => [
+        462 => [
             18,
-            -457,
+            -456,
             25,
         ],
-        465 => [
-            466,
-            -469,
+        464 => [
+            465,
+            -468,
             39,
             26,
             20,
         ],
-        469 => [
-            470,
-            -469,
+        468 => [
+            469,
+            -468,
             20,
         ],
-        472 => [
-            473,
-            -476,
-            -481,
+        471 => [
+            472,
+            -475,
+            -480,
         ],
-        480 => [
-            481,
+        479 => [
+            480,
             -21,
         ],
-        483 => [
-            484,
-            -481,
+        482 => [
+            483,
+            -480,
         ],
-        485 => [
-            486,
-            481,
+        484 => [
+            485,
+            480,
             -21,
         ],
-        487 => [
-            278,
-            -482,
-            -491,
+        486 => [
+            276,
+            -481,
+            -490,
         ],
-        491 => [
-            427,
-            -494,
+        490 => [
+            426,
+            -493,
             20,
         ],
-        499 => [
-            500,
-            -494,
+        498 => [
+            499,
+            -493,
             20,
         ],
-        501 => [
-            502,
-            -505,
+        500 => [
+            501,
+            -504,
             4,
         ],
     ];
@@ -4784,9 +4764,9 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
             grammar: [
                 new \Phplrt\Parser\Grammar\Optional(1),
                 new \Phplrt\Parser\Grammar\Repetition(2, 1, \INF),
-                new \Phplrt\Parser\Grammar\Alternation([3, 508]),
-                new \Phplrt\Parser\Grammar\Concatenation([4, 507]),
-                new \Phplrt\Parser\Grammar\Alternation([5, 269, 306, 307, 309, 389, 394, 396, 422, 435, 444, 465, 469, 471, 496, 501]),
+                new \Phplrt\Parser\Grammar\Alternation([3, 507]),
+                new \Phplrt\Parser\Grammar\Concatenation([4, 506]),
+                new \Phplrt\Parser\Grammar\Alternation([5, 267, 304, 305, 307, 388, 393, 395, 421, 434, 443, 464, 468, 470, 495, 500]),
                 new \Phplrt\Parser\Grammar\Concatenation([6, 30, 249, 93, 258]),
                 new \Phplrt\Parser\Grammar\Optional(7),
                 new \Phplrt\Parser\Grammar\Concatenation([8, 9, 11]),
@@ -5041,255 +5021,254 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_INTERSECT, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_EXCEPT, true),
                 new \Phplrt\Parser\Grammar\Optional(259),
-                new \Phplrt\Parser\Grammar\Alternation([260, 266, 268]),
-                new \Phplrt\Parser\Grammar\Concatenation([261, 262, 264, 265, 262, 264]),
+                new \Phplrt\Parser\Grammar\Concatenation([260, 39, 261]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_LIMIT, false),
-                new \Phplrt\Parser\Grammar\Optional(263),
-                new \Phplrt\Parser\Grammar\Alternation([52, 50]),
-                new \Phplrt\Parser\Grammar\Lexeme(self::T_INT, true),
+                new \Phplrt\Parser\Grammar\Optional(262),
+                new \Phplrt\Parser\Grammar\Alternation([263, 265]),
+                new \Phplrt\Parser\Grammar\Concatenation([264, 39]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_OFFSET, true),
-                new \Phplrt\Parser\Grammar\Concatenation([261, 262, 264, 267, 262, 264]),
+                new \Phplrt\Parser\Grammar\Concatenation([266, 39]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_COMMA, true),
-                new \Phplrt\Parser\Grammar\Concatenation([261, 262, 264]),
-                new \Phplrt\Parser\Grammar\Concatenation([6, 270, 271, 279, 13, 16, 280, 288, 303]),
+                new \Phplrt\Parser\Grammar\Concatenation([6, 268, 269, 277, 13, 16, 278, 286, 301]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_INSERT, false),
-                new \Phplrt\Parser\Grammar\Optional(272),
-                new \Phplrt\Parser\Grammar\Concatenation([202, 273]),
-                new \Phplrt\Parser\Grammar\Alternation([274, 275, 276, 277, 278]),
+                new \Phplrt\Parser\Grammar\Optional(270),
+                new \Phplrt\Parser\Grammar\Concatenation([202, 271]),
+                new \Phplrt\Parser\Grammar\Alternation([272, 273, 274, 275, 276]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_REPLACE, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_IGNORE, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ABORT, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_FAIL, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ROLLBACK, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_INTO, false),
-                new \Phplrt\Parser\Grammar\Alternation([281, 5, 286]),
-                new \Phplrt\Parser\Grammar\Concatenation([282, 18, 81, 25, 283]),
+                new \Phplrt\Parser\Grammar\Alternation([279, 5, 284]),
+                new \Phplrt\Parser\Grammar\Concatenation([280, 18, 81, 25, 281]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_VALUES, false),
-                new \Phplrt\Parser\Grammar\Optional(284),
-                new \Phplrt\Parser\Grammar\Repetition(285, 1, \INF),
+                new \Phplrt\Parser\Grammar\Optional(282),
+                new \Phplrt\Parser\Grammar\Repetition(283, 1, \INF),
                 new \Phplrt\Parser\Grammar\Concatenation([24, 18, 81, 25]),
-                new \Phplrt\Parser\Grammar\Concatenation([287, 282]),
+                new \Phplrt\Parser\Grammar\Concatenation([285, 280]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DEFAULT, false),
-                new \Phplrt\Parser\Grammar\Optional(289),
-                new \Phplrt\Parser\Grammar\Concatenation([236, 290, 16, 291, 292]),
+                new \Phplrt\Parser\Grammar\Optional(287),
+                new \Phplrt\Parser\Grammar\Concatenation([236, 288, 16, 289, 290]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_CONFLICT, false),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DO, false),
-                new \Phplrt\Parser\Grammar\Alternation([293, 294]),
+                new \Phplrt\Parser\Grammar\Alternation([291, 292]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_NOTHING, true),
-                new \Phplrt\Parser\Grammar\Concatenation([295, 296, 297, 240]),
+                new \Phplrt\Parser\Grammar\Concatenation([293, 294, 295, 240]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_UPDATE, false),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_SET, false),
-                new \Phplrt\Parser\Grammar\Concatenation([298, 300]),
-                new \Phplrt\Parser\Grammar\Concatenation([20, 299, 39]),
+                new \Phplrt\Parser\Grammar\Concatenation([296, 298]),
+                new \Phplrt\Parser\Grammar\Concatenation([20, 297, 39]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_EQ, false),
-                new \Phplrt\Parser\Grammar\Optional(301),
-                new \Phplrt\Parser\Grammar\Repetition(302, 1, \INF),
-                new \Phplrt\Parser\Grammar\Concatenation([24, 298]),
-                new \Phplrt\Parser\Grammar\Optional(304),
-                new \Phplrt\Parser\Grammar\Concatenation([305, 36]),
+                new \Phplrt\Parser\Grammar\Optional(299),
+                new \Phplrt\Parser\Grammar\Repetition(300, 1, \INF),
+                new \Phplrt\Parser\Grammar\Concatenation([24, 296]),
+                new \Phplrt\Parser\Grammar\Optional(302),
+                new \Phplrt\Parser\Grammar\Concatenation([303, 36]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_RETURNING, false),
-                new \Phplrt\Parser\Grammar\Concatenation([6, 295, 271, 13, 296, 297, 207, 240, 303]),
-                new \Phplrt\Parser\Grammar\Concatenation([6, 308, 209, 13, 240, 303]),
+                new \Phplrt\Parser\Grammar\Concatenation([6, 293, 269, 13, 294, 295, 207, 240, 301]),
+                new \Phplrt\Parser\Grammar\Concatenation([6, 306, 209, 13, 240, 301]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DELETE, false),
-                new \Phplrt\Parser\Grammar\Concatenation([310, 311, 315, 316, 13, 321]),
+                new \Phplrt\Parser\Grammar\Concatenation([308, 309, 313, 314, 13, 319]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_CREATE, false),
-                new \Phplrt\Parser\Grammar\Optional(312),
-                new \Phplrt\Parser\Grammar\Alternation([313, 314]),
+                new \Phplrt\Parser\Grammar\Optional(310),
+                new \Phplrt\Parser\Grammar\Alternation([311, 312]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TEMP, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TEMPORARY, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TABLE, false),
-                new \Phplrt\Parser\Grammar\Optional(317),
-                new \Phplrt\Parser\Grammar\Concatenation([318, 319, 320]),
+                new \Phplrt\Parser\Grammar\Optional(315),
+                new \Phplrt\Parser\Grammar\Concatenation([316, 317, 318]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_IF, false),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_NOT, false),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_EXISTS, false),
-                new \Phplrt\Parser\Grammar\Alternation([322, 388]),
-                new \Phplrt\Parser\Grammar\Concatenation([18, 323, 25, 380]),
-                new \Phplrt\Parser\Grammar\Optional(324),
-                new \Phplrt\Parser\Grammar\Concatenation([325, 377]),
-                new \Phplrt\Parser\Grammar\Alternation([326, 361]),
-                new \Phplrt\Parser\Grammar\Concatenation([327, 330]),
-                new \Phplrt\Parser\Grammar\Optional(328),
-                new \Phplrt\Parser\Grammar\Concatenation([329, 14]),
+                new \Phplrt\Parser\Grammar\Alternation([320, 387]),
+                new \Phplrt\Parser\Grammar\Concatenation([18, 321, 25, 379]),
+                new \Phplrt\Parser\Grammar\Optional(322),
+                new \Phplrt\Parser\Grammar\Concatenation([323, 376]),
+                new \Phplrt\Parser\Grammar\Alternation([324, 359]),
+                new \Phplrt\Parser\Grammar\Concatenation([325, 328]),
+                new \Phplrt\Parser\Grammar\Optional(326),
+                new \Phplrt\Parser\Grammar\Concatenation([327, 14]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_CONSTRAINT, true),
-                new \Phplrt\Parser\Grammar\Alternation([331, 337, 339, 341]),
-                new \Phplrt\Parser\Grammar\Concatenation([332, 333, 18, 19, 25, 334]),
+                new \Phplrt\Parser\Grammar\Alternation([329, 335, 337, 339]),
+                new \Phplrt\Parser\Grammar\Concatenation([330, 331, 18, 19, 25, 332]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_PRIMARY, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_KEY, false),
-                new \Phplrt\Parser\Grammar\Optional(335),
-                new \Phplrt\Parser\Grammar\Concatenation([236, 290, 336]),
-                new \Phplrt\Parser\Grammar\Alternation([278, 276, 277, 275, 274]),
-                new \Phplrt\Parser\Grammar\Concatenation([338, 18, 19, 25, 334]),
+                new \Phplrt\Parser\Grammar\Optional(333),
+                new \Phplrt\Parser\Grammar\Concatenation([236, 288, 334]),
+                new \Phplrt\Parser\Grammar\Alternation([276, 274, 275, 273, 272]),
+                new \Phplrt\Parser\Grammar\Concatenation([336, 18, 19, 25, 332]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_UNIQUE, true),
-                new \Phplrt\Parser\Grammar\Concatenation([340, 18, 39, 25]),
+                new \Phplrt\Parser\Grammar\Concatenation([338, 18, 39, 25]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_CHECK, true),
-                new \Phplrt\Parser\Grammar\Concatenation([342, 333, 18, 19, 25, 343]),
+                new \Phplrt\Parser\Grammar\Concatenation([340, 331, 18, 19, 25, 341]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_FOREIGN, true),
-                new \Phplrt\Parser\Grammar\Concatenation([344, 13, 16, 345]),
+                new \Phplrt\Parser\Grammar\Concatenation([342, 13, 16, 343]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_REFERENCES, false),
-                new \Phplrt\Parser\Grammar\Optional(346),
-                new \Phplrt\Parser\Grammar\Repetition(347, 1, \INF),
-                new \Phplrt\Parser\Grammar\Concatenation([236, 348, 351]),
-                new \Phplrt\Parser\Grammar\Alternation([349, 350]),
+                new \Phplrt\Parser\Grammar\Optional(344),
+                new \Phplrt\Parser\Grammar\Repetition(345, 1, \INF),
+                new \Phplrt\Parser\Grammar\Concatenation([236, 346, 349]),
+                new \Phplrt\Parser\Grammar\Alternation([347, 348]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DELETE, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_UPDATE, true),
-                new \Phplrt\Parser\Grammar\Alternation([352, 353, 354, 356, 358]),
+                new \Phplrt\Parser\Grammar\Alternation([350, 351, 352, 354, 356]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_CASCADE, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_RESTRICT, true),
-                new \Phplrt\Parser\Grammar\Concatenation([296, 355]),
+                new \Phplrt\Parser\Grammar\Concatenation([294, 353]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_NULL, true),
-                new \Phplrt\Parser\Grammar\Concatenation([296, 357]),
+                new \Phplrt\Parser\Grammar\Concatenation([294, 355]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DEFAULT, true),
-                new \Phplrt\Parser\Grammar\Concatenation([359, 360]),
+                new \Phplrt\Parser\Grammar\Concatenation([357, 358]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_NO, false),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ACTION, true),
-                new \Phplrt\Parser\Grammar\Concatenation([13, 362, 368]),
+                new \Phplrt\Parser\Grammar\Concatenation([13, 360, 367]),
+                new \Phplrt\Parser\Grammar\Optional(361),
+                new \Phplrt\Parser\Grammar\Concatenation([14, 362]),
                 new \Phplrt\Parser\Grammar\Optional(363),
-                new \Phplrt\Parser\Grammar\Concatenation([14, 364]),
-                new \Phplrt\Parser\Grammar\Optional(365),
-                new \Phplrt\Parser\Grammar\Concatenation([18, 264, 366, 25]),
-                new \Phplrt\Parser\Grammar\Optional(367),
-                new \Phplrt\Parser\Grammar\Concatenation([24, 264]),
-                new \Phplrt\Parser\Grammar\Optional(369),
-                new \Phplrt\Parser\Grammar\Repetition(370, 1, \INF),
-                new \Phplrt\Parser\Grammar\Alternation([371, 374, 375, 339, 376, 150, 343]),
-                new \Phplrt\Parser\Grammar\Concatenation([332, 333, 97, 334, 372]),
-                new \Phplrt\Parser\Grammar\Optional(373),
+                new \Phplrt\Parser\Grammar\Concatenation([18, 364, 365, 25]),
+                new \Phplrt\Parser\Grammar\Lexeme(self::T_INT, true),
+                new \Phplrt\Parser\Grammar\Optional(366),
+                new \Phplrt\Parser\Grammar\Concatenation([24, 364]),
+                new \Phplrt\Parser\Grammar\Optional(368),
+                new \Phplrt\Parser\Grammar\Repetition(369, 1, \INF),
+                new \Phplrt\Parser\Grammar\Alternation([370, 373, 374, 337, 375, 150, 341]),
+                new \Phplrt\Parser\Grammar\Concatenation([330, 331, 97, 332, 371]),
+                new \Phplrt\Parser\Grammar\Optional(372),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_AUTOINCREMENT, true),
-                new \Phplrt\Parser\Grammar\Concatenation([43, 156, 334]),
-                new \Phplrt\Parser\Grammar\Concatenation([338, 334]),
-                new \Phplrt\Parser\Grammar\Concatenation([357, 39]),
-                new \Phplrt\Parser\Grammar\Optional(378),
-                new \Phplrt\Parser\Grammar\Repetition(379, 1, \INF),
-                new \Phplrt\Parser\Grammar\Concatenation([24, 325]),
-                new \Phplrt\Parser\Grammar\Optional(381),
-                new \Phplrt\Parser\Grammar\Alternation([382, 386, 387]),
-                new \Phplrt\Parser\Grammar\Concatenation([383, 384, 385]),
+                new \Phplrt\Parser\Grammar\Concatenation([43, 156, 332]),
+                new \Phplrt\Parser\Grammar\Concatenation([336, 332]),
+                new \Phplrt\Parser\Grammar\Concatenation([355, 39]),
+                new \Phplrt\Parser\Grammar\Optional(377),
+                new \Phplrt\Parser\Grammar\Repetition(378, 1, \INF),
+                new \Phplrt\Parser\Grammar\Concatenation([24, 323]),
+                new \Phplrt\Parser\Grammar\Optional(380),
+                new \Phplrt\Parser\Grammar\Alternation([381, 385, 386]),
+                new \Phplrt\Parser\Grammar\Concatenation([382, 383, 384]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_WITHOUT, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ROWID, false),
-                new \Phplrt\Parser\Grammar\Optional(386),
-                new \Phplrt\Parser\Grammar\Concatenation([24, 387]),
+                new \Phplrt\Parser\Grammar\Optional(385),
+                new \Phplrt\Parser\Grammar\Concatenation([24, 386]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_STRICT, true),
                 new \Phplrt\Parser\Grammar\Concatenation([26, 5]),
-                new \Phplrt\Parser\Grammar\Concatenation([310, 390, 391, 316, 13, 236, 13, 18, 81, 25, 392]),
-                new \Phplrt\Parser\Grammar\Optional(338),
+                new \Phplrt\Parser\Grammar\Concatenation([308, 389, 390, 314, 13, 236, 13, 18, 81, 25, 391]),
+                new \Phplrt\Parser\Grammar\Optional(336),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_INDEX, false),
-                new \Phplrt\Parser\Grammar\Optional(393),
+                new \Phplrt\Parser\Grammar\Optional(392),
                 new \Phplrt\Parser\Grammar\Concatenation([242, 39]),
-                new \Phplrt\Parser\Grammar\Concatenation([310, 311, 395, 316, 13, 16, 26, 5]),
+                new \Phplrt\Parser\Grammar\Concatenation([308, 309, 394, 314, 13, 16, 26, 5]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_VIEW, false),
-                new \Phplrt\Parser\Grammar\Concatenation([310, 311, 397, 316, 13, 398, 403, 236, 13, 409, 414, 416]),
+                new \Phplrt\Parser\Grammar\Concatenation([308, 309, 396, 314, 13, 397, 402, 236, 13, 408, 413, 415]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TRIGGER, false),
-                new \Phplrt\Parser\Grammar\Optional(399),
-                new \Phplrt\Parser\Grammar\Alternation([400, 401, 402]),
+                new \Phplrt\Parser\Grammar\Optional(398),
+                new \Phplrt\Parser\Grammar\Alternation([399, 400, 401]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_BEFORE, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_AFTER, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_INSTEAD, true),
-                new \Phplrt\Parser\Grammar\Alternation([404, 405, 349]),
+                new \Phplrt\Parser\Grammar\Alternation([403, 404, 347]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_INSERT, true),
-                new \Phplrt\Parser\Grammar\Concatenation([350, 406]),
-                new \Phplrt\Parser\Grammar\Optional(407),
-                new \Phplrt\Parser\Grammar\Concatenation([408, 19]),
+                new \Phplrt\Parser\Grammar\Concatenation([348, 405]),
+                new \Phplrt\Parser\Grammar\Optional(406),
+                new \Phplrt\Parser\Grammar\Concatenation([407, 19]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_OF, false),
-                new \Phplrt\Parser\Grammar\Optional(410),
-                new \Phplrt\Parser\Grammar\Concatenation([411, 412, 413]),
+                new \Phplrt\Parser\Grammar\Optional(409),
+                new \Phplrt\Parser\Grammar\Concatenation([410, 411, 412]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_FOR, false),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_EACH, false),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ROW, false),
-                new \Phplrt\Parser\Grammar\Optional(415),
+                new \Phplrt\Parser\Grammar\Optional(414),
                 new \Phplrt\Parser\Grammar\Concatenation([68, 39]),
-                new \Phplrt\Parser\Grammar\Concatenation([417, 4, 418, 421, 73]),
+                new \Phplrt\Parser\Grammar\Concatenation([416, 4, 417, 420, 73]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_BEGIN, false),
-                new \Phplrt\Parser\Grammar\Optional(419),
-                new \Phplrt\Parser\Grammar\Repetition(420, 1, \INF),
-                new \Phplrt\Parser\Grammar\Concatenation([421, 4]),
+                new \Phplrt\Parser\Grammar\Optional(418),
+                new \Phplrt\Parser\Grammar\Repetition(419, 1, \INF),
+                new \Phplrt\Parser\Grammar\Concatenation([420, 4]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_SEMICOLON, false),
-                new \Phplrt\Parser\Grammar\Concatenation([423, 315, 13, 424]),
+                new \Phplrt\Parser\Grammar\Concatenation([422, 313, 13, 423]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ALTER, false),
-                new \Phplrt\Parser\Grammar\Alternation([425, 428, 431, 433]),
-                new \Phplrt\Parser\Grammar\Concatenation([426, 427, 13]),
+                new \Phplrt\Parser\Grammar\Alternation([424, 427, 430, 432]),
+                new \Phplrt\Parser\Grammar\Concatenation([425, 426, 13]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_RENAME, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TO, true),
-                new \Phplrt\Parser\Grammar\Concatenation([426, 429, 13, 427, 13]),
-                new \Phplrt\Parser\Grammar\Optional(430),
+                new \Phplrt\Parser\Grammar\Concatenation([425, 428, 13, 426, 13]),
+                new \Phplrt\Parser\Grammar\Optional(429),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_COLUMN, true),
-                new \Phplrt\Parser\Grammar\Concatenation([432, 429, 361]),
+                new \Phplrt\Parser\Grammar\Concatenation([431, 428, 359]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ADD, true),
-                new \Phplrt\Parser\Grammar\Concatenation([434, 429, 13]),
+                new \Phplrt\Parser\Grammar\Concatenation([433, 428, 13]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DROP, true),
-                new \Phplrt\Parser\Grammar\Concatenation([436, 437, 442, 13]),
+                new \Phplrt\Parser\Grammar\Concatenation([435, 436, 441, 13]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DROP, false),
-                new \Phplrt\Parser\Grammar\Alternation([438, 439, 440, 441]),
+                new \Phplrt\Parser\Grammar\Alternation([437, 438, 439, 440]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TABLE, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_INDEX, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_VIEW, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TRIGGER, true),
-                new \Phplrt\Parser\Grammar\Optional(443),
-                new \Phplrt\Parser\Grammar\Concatenation([318, 320]),
-                new \Phplrt\Parser\Grammar\Concatenation([445, 446, 453]),
+                new \Phplrt\Parser\Grammar\Optional(442),
+                new \Phplrt\Parser\Grammar\Concatenation([316, 318]),
+                new \Phplrt\Parser\Grammar\Concatenation([444, 445, 452]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_PRAGMA, false),
-                new \Phplrt\Parser\Grammar\Alternation([447, 450]),
-                new \Phplrt\Parser\Grammar\Concatenation([14, 448]),
-                new \Phplrt\Parser\Grammar\Optional(449),
+                new \Phplrt\Parser\Grammar\Alternation([446, 449]),
+                new \Phplrt\Parser\Grammar\Concatenation([14, 447]),
+                new \Phplrt\Parser\Grammar\Optional(448),
                 new \Phplrt\Parser\Grammar\Concatenation([141, 14]),
-                new \Phplrt\Parser\Grammar\Concatenation([15, 451]),
-                new \Phplrt\Parser\Grammar\Optional(452),
+                new \Phplrt\Parser\Grammar\Concatenation([15, 450]),
+                new \Phplrt\Parser\Grammar\Optional(451),
                 new \Phplrt\Parser\Grammar\Concatenation([141, 15]),
-                new \Phplrt\Parser\Grammar\Optional(454),
-                new \Phplrt\Parser\Grammar\Alternation([455, 463]),
-                new \Phplrt\Parser\Grammar\Concatenation([299, 456]),
-                new \Phplrt\Parser\Grammar\Alternation([126, 14, 15, 457, 349, 458, 459, 460, 462]),
+                new \Phplrt\Parser\Grammar\Optional(453),
+                new \Phplrt\Parser\Grammar\Alternation([454, 462]),
+                new \Phplrt\Parser\Grammar\Concatenation([297, 455]),
+                new \Phplrt\Parser\Grammar\Alternation([126, 14, 15, 456, 347, 457, 458, 459, 461]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ON, true),
-                new \Phplrt\Parser\Grammar\Concatenation([52, 264]),
-                new \Phplrt\Parser\Grammar\Concatenation([50, 264]),
-                new \Phplrt\Parser\Grammar\Concatenation([52, 461]),
+                new \Phplrt\Parser\Grammar\Concatenation([52, 364]),
+                new \Phplrt\Parser\Grammar\Concatenation([50, 364]),
+                new \Phplrt\Parser\Grammar\Concatenation([52, 460]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_FLOAT, true),
-                new \Phplrt\Parser\Grammar\Concatenation([50, 461]),
-                new \Phplrt\Parser\Grammar\Concatenation([18, 464, 25]),
-                new \Phplrt\Parser\Grammar\Optional(456),
-                new \Phplrt\Parser\Grammar\Concatenation([466, 467, 39, 26, 20]),
+                new \Phplrt\Parser\Grammar\Concatenation([50, 460]),
+                new \Phplrt\Parser\Grammar\Concatenation([18, 463, 25]),
+                new \Phplrt\Parser\Grammar\Optional(455),
+                new \Phplrt\Parser\Grammar\Concatenation([465, 466, 39, 26, 20]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_ATTACH, false),
-                new \Phplrt\Parser\Grammar\Optional(468),
+                new \Phplrt\Parser\Grammar\Optional(467),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DATABASE, false),
-                new \Phplrt\Parser\Grammar\Concatenation([470, 467, 20]),
+                new \Phplrt\Parser\Grammar\Concatenation([469, 466, 20]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DETACH, false),
-                new \Phplrt\Parser\Grammar\Alternation([472, 483, 485, 487]),
-                new \Phplrt\Parser\Grammar\Concatenation([473, 474, 479]),
+                new \Phplrt\Parser\Grammar\Alternation([471, 482, 484, 486]),
+                new \Phplrt\Parser\Grammar\Concatenation([472, 473, 478]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_BEGIN, true),
-                new \Phplrt\Parser\Grammar\Optional(475),
-                new \Phplrt\Parser\Grammar\Alternation([476, 477, 478]),
+                new \Phplrt\Parser\Grammar\Optional(474),
+                new \Phplrt\Parser\Grammar\Alternation([475, 476, 477]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_DEFERRED, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_IMMEDIATE, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_EXCLUSIVE, true),
-                new \Phplrt\Parser\Grammar\Optional(480),
-                new \Phplrt\Parser\Grammar\Concatenation([481, 482]),
+                new \Phplrt\Parser\Grammar\Optional(479),
+                new \Phplrt\Parser\Grammar\Concatenation([480, 481]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TRANSACTION, false),
                 new \Phplrt\Parser\Grammar\Optional(20),
-                new \Phplrt\Parser\Grammar\Concatenation([484, 479]),
+                new \Phplrt\Parser\Grammar\Concatenation([483, 478]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_COMMIT, true),
-                new \Phplrt\Parser\Grammar\Concatenation([486, 481, 482]),
+                new \Phplrt\Parser\Grammar\Concatenation([485, 480, 481]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_END, true),
-                new \Phplrt\Parser\Grammar\Concatenation([278, 488, 489]),
-                new \Phplrt\Parser\Grammar\Optional(481),
-                new \Phplrt\Parser\Grammar\Optional(490),
-                new \Phplrt\Parser\Grammar\Alternation([491, 494]),
-                new \Phplrt\Parser\Grammar\Concatenation([427, 492, 20]),
-                new \Phplrt\Parser\Grammar\Optional(493),
+                new \Phplrt\Parser\Grammar\Concatenation([276, 487, 488]),
+                new \Phplrt\Parser\Grammar\Optional(480),
+                new \Phplrt\Parser\Grammar\Optional(489),
+                new \Phplrt\Parser\Grammar\Alternation([490, 493]),
+                new \Phplrt\Parser\Grammar\Concatenation([426, 491, 20]),
+                new \Phplrt\Parser\Grammar\Optional(492),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_SAVEPOINT, false),
-                new \Phplrt\Parser\Grammar\Concatenation([495, 493, 20]),
+                new \Phplrt\Parser\Grammar\Concatenation([494, 492, 20]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_TO, false),
-                new \Phplrt\Parser\Grammar\Alternation([497, 499]),
-                new \Phplrt\Parser\Grammar\Concatenation([498, 20]),
+                new \Phplrt\Parser\Grammar\Alternation([496, 498]),
+                new \Phplrt\Parser\Grammar\Concatenation([497, 20]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_SAVEPOINT, true),
-                new \Phplrt\Parser\Grammar\Concatenation([500, 492, 20]),
+                new \Phplrt\Parser\Grammar\Concatenation([499, 491, 20]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_RELEASE, true),
-                new \Phplrt\Parser\Grammar\Concatenation([502, 503, 4]),
+                new \Phplrt\Parser\Grammar\Concatenation([501, 502, 4]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_EXPLAIN, false),
-                new \Phplrt\Parser\Grammar\Optional(504),
-                new \Phplrt\Parser\Grammar\Concatenation([505, 506]),
+                new \Phplrt\Parser\Grammar\Optional(503),
+                new \Phplrt\Parser\Grammar\Concatenation([504, 505]),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_QUERY, true),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_PLAN, true),
-                new \Phplrt\Parser\Grammar\Optional(421),
+                new \Phplrt\Parser\Grammar\Optional(420),
                 new \Phplrt\Parser\Grammar\Lexeme(self::T_SEMICOLON, true),
             ],
             initial: 0,
@@ -5356,44 +5335,44 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
                 247 => self::reduceHavingClause(...),
                 252 => self::reduceCompoundOp(...),
                 259 => self::reduceLimitClause(...),
-                269 => self::reduceInsertStatement(...),
-                272 => self::reduceOrAction(...),
-                281 => self::reduceInsertValuesBody(...),
-                286 => self::reduceInsertDefaultBody(...),
-                289 => self::reduceUpsertClause(...),
-                297 => self::reduceAssignmentList(...),
-                298 => self::reduceAssignment(...),
-                304 => self::reduceReturningClause(...),
-                306 => self::reduceUpdateStatement(...),
-                307 => self::reduceDeleteStatement(...),
-                309 => self::reduceCreateTableStatement(...),
-                312 => self::reduceTemporaryModifier(...),
-                317 => self::reduceIfNotExistsClause(...),
-                326 => self::reduceTableConstraint(...),
-                335 => self::reduceConflictClause(...),
-                343 => self::reduceReferencesClause(...),
-                347 => self::reduceForeignKeyAction(...),
-                361 => self::reduceColumnDefinition(...),
-                363 => self::reduceTypeName(...),
-                370 => self::reduceColumnConstraint(...),
-                381 => self::reduceTableOptions(...),
-                389 => self::reduceCreateIndexStatement(...),
-                394 => self::reduceCreateViewStatement(...),
-                396 => self::reduceCreateTriggerStatement(...),
-                399 => self::reduceTriggerTiming(...),
-                403 => self::reduceTriggerEvent(...),
-                416 => self::reduceTriggerBody(...),
-                422 => self::reduceAlterTableStatement(...),
-                435 => self::reduceDropStatement(...),
-                443 => self::reduceIfExistsClause(...),
-                444 => self::reducePragmaStatement(...),
-                446 => self::reducePragmaName(...),
-                456 => self::reducePragmaValue(...),
-                465 => self::reduceAttachStatement(...),
-                469 => self::reduceDetachStatement(...),
-                471 => self::reduceTransactionStatement(...),
-                496 => self::reduceSavepointStatement(...),
-                501 => self::reduceExplainStatement(...),
+                267 => self::reduceInsertStatement(...),
+                270 => self::reduceOrAction(...),
+                279 => self::reduceInsertValuesBody(...),
+                284 => self::reduceInsertDefaultBody(...),
+                287 => self::reduceUpsertClause(...),
+                295 => self::reduceAssignmentList(...),
+                296 => self::reduceAssignment(...),
+                302 => self::reduceReturningClause(...),
+                304 => self::reduceUpdateStatement(...),
+                305 => self::reduceDeleteStatement(...),
+                307 => self::reduceCreateTableStatement(...),
+                310 => self::reduceTemporaryModifier(...),
+                315 => self::reduceIfNotExistsClause(...),
+                324 => self::reduceTableConstraint(...),
+                333 => self::reduceConflictClause(...),
+                341 => self::reduceReferencesClause(...),
+                345 => self::reduceForeignKeyAction(...),
+                359 => self::reduceColumnDefinition(...),
+                361 => self::reduceTypeName(...),
+                369 => self::reduceColumnConstraint(...),
+                380 => self::reduceTableOptions(...),
+                388 => self::reduceCreateIndexStatement(...),
+                393 => self::reduceCreateViewStatement(...),
+                395 => self::reduceCreateTriggerStatement(...),
+                398 => self::reduceTriggerTiming(...),
+                402 => self::reduceTriggerEvent(...),
+                415 => self::reduceTriggerBody(...),
+                421 => self::reduceAlterTableStatement(...),
+                434 => self::reduceDropStatement(...),
+                442 => self::reduceIfExistsClause(...),
+                443 => self::reducePragmaStatement(...),
+                445 => self::reducePragmaName(...),
+                455 => self::reducePragmaValue(...),
+                464 => self::reduceAttachStatement(...),
+                468 => self::reduceDetachStatement(...),
+                470 => self::reduceTransactionStatement(...),
+                495 => self::reduceSavepointStatement(...),
+                500 => self::reduceExplainStatement(...),
             ],
             expectations: self::PARSER_EXPECTATIONS,
             kept: self::PARSER_KEPT_TABLE,
@@ -6191,7 +6170,23 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
 
     private static function reduceIntLiteral(\Phplrt\Parser\Context $ctx, mixed $children): mixed
     {
-        return new \Inilim\SqliteParser\Ast\Expression\Literal((int) $children->value, 'int');
+        $raw = (string) $children->value;
+
+            if (\str_starts_with($raw, '0x') || \str_starts_with($raw, '0X')) {
+                return new \Inilim\SqliteParser\Ast\Expression\Literal(
+                    (int) \hexdec(\substr($raw, 2)),
+                    'int',
+                );
+            }
+
+            if (\str_starts_with($raw, '0b') || \str_starts_with($raw, '0B')) {
+                return new \Inilim\SqliteParser\Ast\Expression\Literal(
+                    (int) \bindec(\substr($raw, 2)),
+                    'int',
+                );
+            }
+
+            return new \Inilim\SqliteParser\Ast\Expression\Literal((int) $raw, 'int');
     }
 
     private static function reduceFloatLiteral(\Phplrt\Parser\Context $ctx, mixed $children): mixed
@@ -6675,66 +6670,54 @@ readonly class SqliteParser implements \Phplrt\Contracts\Parser\ParserInterface
             };
             $collect($children);
 
-            $hasComma = false;
-            $rawInts = [];
-            $pendingSign = '';
+            $expressions = [];
+            $isComma = false;
 
             foreach ($flat as $item) {
-                if (!$item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    if (',' === (string) $item->value) {
+                        $isComma = true;
+                    }
                     continue;
                 }
-                $value = (string) $item->value;
-
-                if ('+' === $value || '-' === $value) {
-                    $pendingSign = $value;
-                    continue;
+                if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                    $expressions[] = $item;
                 }
-
-                if ($value === ',') {
-                    $hasComma = true;
-                    $pendingSign = '';
-                    continue;
-                }
-                if (\strtoupper($value) === 'OFFSET') {
-                    $pendingSign = '';
-                    continue;
-                }
-
-                $rawInts[] = $pendingSign . $value;
-                $pendingSign = '';
             }
 
-            $toInt = static function (string $raw): int {
-                $sign = 1;
-                if (\str_starts_with($raw, '-')) {
-                    $sign = -1;
-                    $raw = \substr($raw, 1);
-                } elseif (\str_starts_with($raw, '+')) {
-                    $raw = \substr($raw, 1);
+            $normalize = static function (
+                \Inilim\SqliteParser\Ast\Expression $expression
+            ): int|\Inilim\SqliteParser\Ast\Expression {
+                if ($expression instanceof \Inilim\SqliteParser\Ast\Expression\Literal
+                    && 'int' === $expression->kind
+                ) {
+                    return (int) $expression->value;
                 }
 
-                if (\str_starts_with($raw, '0x') || \str_starts_with($raw, '0X')) {
-                    $value = (int) \hexdec(\substr($raw, 2));
-                } elseif (\str_starts_with($raw, '0b') || \str_starts_with($raw, '0B')) {
-                    $value = (int) \bindec(\substr($raw, 2));
-                } else {
-                    $value = (int) $raw;
+                if ($expression instanceof \Inilim\SqliteParser\Ast\Expression\UnaryOperation
+                    && ('-' === $expression->operator || '+' === $expression->operator)
+                    && $expression->operand instanceof \Inilim\SqliteParser\Ast\Expression\Literal
+                    && 'int' === $expression->operand->kind
+                ) {
+                    $value = (int) $expression->operand->value;
+
+                    return '-' === $expression->operator ? -$value : $value;
                 }
 
-                return $sign * $value;
+                return $expression;
             };
 
-            $first = isset($rawInts[0]) ? $toInt($rawInts[0]) : 0;
-            $second = isset($rawInts[1]) ? $toInt($rawInts[1]) : null;
+            $limit = isset($expressions[0]) ? $normalize($expressions[0]) : 0;
+            $offset = null;
 
-            if ($hasComma) {
-                // SQLite: LIMIT offset, count
-                $offset = $first;
-                $limit = $second ?? 0;
-            } else {
-                // LIMIT count [OFFSET offset]
-                $limit = $first;
-                $offset = $second;
+            if (isset($expressions[1])) {
+                if ($isComma) {
+                    // SQLite: LIMIT offset, count
+                    $offset = $limit;
+                    $limit = $normalize($expressions[1]);
+                } else {
+                    $offset = $normalize($expressions[1]);
+                }
             }
 
             return new \Inilim\SqliteParser\Ast\Statement\LimitClause($limit, $offset);

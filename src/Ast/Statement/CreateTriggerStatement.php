@@ -7,10 +7,6 @@ namespace Inilim\SqliteParser\Ast\Statement;
 use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Statement;
 
-/**
- * @property-read list<string>    $updateOf
- * @property-read list<Statement> $statements
- */
 final class CreateTriggerStatement extends Statement
 {
     /**

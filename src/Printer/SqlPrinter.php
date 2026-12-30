@@ -367,11 +367,7 @@ final class SqlPrinter
         }
 
         if ($s->limit !== null) {
-            $limit = 'LIMIT ' . $s->limit['limit'];
-            if ($s->limit['offset'] !== null) {
-                $limit .= ' OFFSET ' . $s->limit['offset'];
-            }
-            $parts[] = $limit;
+            $parts[] = $this->renderLimitArray($s->limit);
         }
 
         return implode(' ', $parts);
@@ -401,11 +397,7 @@ final class SqlPrinter
         }
 
         if ($s->limit !== null) {
-            $limit = 'LIMIT ' . $s->limit['limit'];
-            if ($s->limit['offset'] !== null) {
-                $limit .= ' OFFSET ' . $s->limit['offset'];
-            }
-            $parts[] = $limit;
+            $parts[] = $this->renderLimitArray($s->limit);
         }
 
         return implode(' ', $parts);
@@ -980,12 +972,34 @@ final class SqlPrinter
 
     private function renderLimitClause(LimitClause $l): string
     {
-        $sql = 'LIMIT ' . $l->limit;
+        $sql = 'LIMIT ' . $this->renderLimitValue($l->limit);
         if ($l->offset !== null) {
-            $sql .= ' OFFSET ' . $l->offset;
+            $sql .= ' OFFSET ' . $this->renderLimitValue($l->offset);
         }
 
         return $sql;
+    }
+
+    /**
+     * @param array{limit:int|Expression,offset:int|Expression|null} $limit
+     */
+    private function renderLimitArray(array $limit): string
+    {
+        $sql = 'LIMIT ' . $this->renderLimitValue($limit['limit']);
+        if ($limit['offset'] !== null) {
+            $sql .= ' OFFSET ' . $this->renderLimitValue($limit['offset']);
+        }
+
+        return $sql;
+    }
+
+    private function renderLimitValue(int|Expression $value): string
+    {
+        if ($value instanceof Expression) {
+            return $this->render($value);
+        }
+
+        return (string) $value;
     }
 
     private function renderResultColumn(ResultColumn $rc): string

@@ -6,11 +6,6 @@ namespace Inilim\SqliteParser\Ast\Expression;
 
 use Inilim\SqliteParser\Ast\Expression;
 
-/**
- * @property-read ?Expression      $subject
- * @property-read list<WhenClause> $whens
- * @property-read ?Expression      $else
- */
 final class CaseExpression extends Expression
 {
     /**

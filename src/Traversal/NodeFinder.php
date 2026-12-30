@@ -12,7 +12,7 @@ final class NodeFinder
     private \Closure $predicate;
 
     /**
-     * @param class-string<Node>|\Closure(Node): bool $predicate Класс узла либо замыкание-предикат.
+     * @param class-string<Node>|\Closure(Node): bool $predicate
      */
     public function __construct(string|\Closure $predicate)
     {
