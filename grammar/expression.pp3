@@ -630,6 +630,11 @@ ColumnReference
         foreach ($children as $child) {
             if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
                 $raw = (string) $child->value;
+
+                if ('*' === $raw) {
+                    return new \Inilim\SqliteParser\Ast\Expression\Star();
+                }
+
                 $parts[] = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier($raw);
                 $quoted[] = \Inilim\SqliteParser\Grammar\Reducers::isDoubleQuotedIdentifier($raw);
             }
@@ -649,7 +654,7 @@ ColumnReference
             quoted: $quoted[0] ?? false,
         );
     }
-    : (<T_IDENT> | <T_QUOTED_IDENT> | <T_KEY>) (::T_DOT:: (<T_IDENT> | <T_QUOTED_IDENT> | <T_KEY>))?
+    : (<T_IDENT> | <T_QUOTED_IDENT> | <T_KEY>) (::T_DOT:: (<T_IDENT> | <T_QUOTED_IDENT> | <T_KEY> | <T_STAR>))?
     ;
 
 FunctionCall
