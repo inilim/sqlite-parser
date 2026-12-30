@@ -1,0 +1,88 @@
+// ----------------------------------------------------------------------------
+// TableConstraint
+// ----------------------------------------------------------------------------
+
+TableConstraint
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $name           = null;
+        $type           = '';
+        $columns        = null;
+        $expression     = null;
+        $fk             = null;
+        $conflictAction = null;
+        $expectName     = false;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($item->value);
+                if ($u === 'CONSTRAINT') {
+                    $expectName = true;
+                    continue;
+                }
+                if ($expectName) {
+                    $name = $item->value;
+                    $expectName = false;
+                    continue;
+                }
+                if ($u === 'PRIMARY') {
+                    $type = 'PRIMARY_KEY';
+                } elseif ($u === 'UNIQUE') {
+                    $type = 'UNIQUE';
+                } elseif ($u === 'CHECK') {
+                    $type = 'CHECK';
+                } elseif ($u === 'FOREIGN') {
+                    $type = 'FOREIGN_KEY';
+                }
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $columns = $item->items;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                if ($type === 'CHECK') {
+                    $expression = $item;
+                }
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\ForeignKeyClause) {
+                $fk = $item;
+                continue;
+            }
+            if (\is_string($item) && $item !== '') {
+                $conflictAction = $item;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\TableConstraint(
+            type: $type,
+            name: $name,
+            columns: $columns,
+            expression: $expression,
+            foreignKey: $fk,
+            conflictAction: $conflictAction,
+        );
+    }
+    : (<T_CONSTRAINT> <T_IDENT>)?
+      (
+          <T_PRIMARY> ::T_KEY:: ::T_LPAREN:: IdentList() ::T_RPAREN:: ConflictClause()?
+        | <T_UNIQUE> ::T_LPAREN:: IdentList() ::T_RPAREN:: ConflictClause()?
+        | <T_CHECK> ::T_LPAREN:: Expression() ::T_RPAREN::
+        | <T_FOREIGN> ::T_KEY:: ::T_LPAREN:: IdentList() ::T_RPAREN:: ReferencesClause()
+      )
+    ;

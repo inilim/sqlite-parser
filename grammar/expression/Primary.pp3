@@ -1,0 +1,30 @@
+Primary
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        if (empty($children)) {
+            return null;
+        }
+        $result = $children[0];
+        if (!isset($children[1])) {
+            return $result;
+        }
+        $rest = \array_slice($children, 1);
+        $postfixes = [];
+        $collect = static function ($items) use (&$collect, &$postfixes): void {
+            foreach ($items as $item) {
+                if ($item instanceof \Closure) {
+                    $postfixes[] = $item;
+                } elseif (\is_array($item)) {
+                    $collect($item);
+                }
+            }
+        };
+        $collect($rest);
+        foreach ($postfixes as $postfix) {
+            /** @var \Closure(\Inilim\SqliteParser\Ast\Expression): \Inilim\SqliteParser\Ast\Expression $postfix */
+            $result = $postfix($result);
+        }
+        return $result;
+    }
+    : PrimaryBase() (PostfixOp())*
+    ;

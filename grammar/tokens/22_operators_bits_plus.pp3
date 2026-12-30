@@ -1,0 +1,4 @@
+%token T_AMP &
+%token T_PIPE \|
+%token T_TILDE ~
+%token T_PLUS \+

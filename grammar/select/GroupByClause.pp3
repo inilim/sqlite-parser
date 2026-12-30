@@ -1,0 +1,15 @@
+GroupByClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $expressions = [];
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression\ExpressionList) {
+                $expressions = $child->items;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\GroupByClause($expressions);
+    }
+    : ::T_GROUP:: ::T_BY:: ExprList()
+    ;

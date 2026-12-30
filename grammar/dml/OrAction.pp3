@@ -1,0 +1,17 @@
+OrAction
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $v = \strtoupper($child->value);
+                if (\in_array($v, ['REPLACE', 'IGNORE', 'ABORT', 'FAIL', 'ROLLBACK'], true)) {
+                    return $v;
+                }
+            }
+        }
+
+        return '';
+    }
+    : ::T_OR:: (<T_REPLACE> | <T_IGNORE> | <T_ABORT> | <T_FAIL> | <T_ROLLBACK>)
+    ;

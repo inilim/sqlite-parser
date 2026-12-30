@@ -1,0 +1,7 @@
+%token T_INSERT (?i)INSERT\b
+%token T_INTO (?i)INTO\b
+%token T_VALUES (?i)VALUES\b
+%token T_DEFAULT (?i)DEFAULT\b
+%token T_UPDATE (?i)UPDATE\b
+%token T_SET (?i)SET\b
+%token T_DELETE (?i)DELETE\b

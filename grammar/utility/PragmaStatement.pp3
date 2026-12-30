@@ -1,0 +1,66 @@
+// ============================================================================
+// Утилитарные инструкции SQLite 3.54
+//
+//   PRAGMA name [(value)] | PRAGMA name = value | PRAGMA schema.name ...
+//   ATTACH [DATABASE] expr AS schema-name
+//   DETACH [DATABASE] schema-name
+//   BEGIN [DEFERRED|IMMEDIATE|EXCLUSIVE] [TRANSACTION [name]]
+//   COMMIT [TRANSACTION [name]]
+//   END TRANSACTION [name]        (bare END не поддерживается: конфликтует
+//                                  с TriggerBody / CASE ... END)
+//   ROLLBACK [TRANSACTION] [TO [SAVEPOINT] name]
+//   SAVEPOINT name
+//   RELEASE [SAVEPOINT] name
+//   EXPLAIN [QUERY PLAN] statement
+//
+// Опирается на:
+//   - tokens/     — T_PRAGMA, T_ATTACH, T_DETACH, T_DATABASE, T_AS,
+//                   T_BEGIN, T_COMMIT, T_END, T_ROLLBACK, T_DEFERRED,
+//                   T_IMMEDIATE, T_EXCLUSIVE, T_TRANSACTION, T_TO,
+//                   T_SAVEPOINT, T_RELEASE, T_EXPLAIN, T_QUERY, T_PLAN,
+//                   T_EQ, T_LPAREN, T_RPAREN, T_DOT, T_PLUS, T_MINUS
+//   - expression/ — Expression, Literal
+//   - select/     — IdentListWrapper (используется как барьер)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// PRAGMA
+// ----------------------------------------------------------------------------
+
+PragmaStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $schema = null;
+        $name   = '';
+        $value  = null;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $items = $child->items;
+                if (\count($items) === 2) {
+                    $schema = $items[0];
+                    $name   = $items[1];
+                } elseif (\count($items) === 1) {
+                    $name = $items[0];
+                }
+                continue;
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $value = $child;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\PragmaStatement(
+            name: $name,
+            value: $value,
+            schema: $schema,
+        );
+    }
+    : ::T_PRAGMA:: PragmaName()
+      (
+          ::T_EQ:: PragmaValue()
+        | ::T_LPAREN:: PragmaValue()? ::T_RPAREN::
+      )?
+    ;

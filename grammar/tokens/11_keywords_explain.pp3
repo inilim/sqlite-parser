@@ -1,0 +1,3 @@
+%token T_EXPLAIN (?i)EXPLAIN\b
+%token T_QUERY (?i)QUERY\b
+%token T_PLAN (?i)PLAN\b

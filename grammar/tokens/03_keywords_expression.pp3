@@ -1,0 +1,10 @@
+%token T_AND (?i)AND\b
+%token T_OR (?i)OR\b
+%token T_NOT (?i)NOT\b
+%token T_IS (?i)IS\b
+%token T_NULL (?i)NULL\b
+%token T_IN (?i)IN\b
+%token T_LIKE (?i)LIKE\b
+%token T_GLOB (?i)GLOB\b
+%token T_BETWEEN (?i)BETWEEN\b
+%token T_EXISTS (?i)EXISTS\b

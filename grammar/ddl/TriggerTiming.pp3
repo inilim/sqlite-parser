@@ -1,0 +1,10 @@
+TriggerTiming
+    -> {
+        return $children instanceof \Phplrt\Contracts\Lexer\TokenInterface
+            ? \strtoupper($children->value)
+            : 'BEFORE';
+    }
+    : <T_BEFORE>
+    | <T_AFTER>
+    | <T_INSTEAD>
+    ;

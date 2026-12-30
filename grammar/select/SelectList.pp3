@@ -1,0 +1,27 @@
+// ----------------------------------------------------------------------------
+// SelectList / ResultColumn
+// ----------------------------------------------------------------------------
+
+SelectList
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $first = $children[0] ?? null;
+        $rest  = $children[1] ?? null;
+
+        $list = [];
+        if ($first instanceof \Inilim\SqliteParser\Ast\Statement\ResultColumn) {
+            $list[] = $first;
+        }
+        if ($rest instanceof \Inilim\SqliteParser\Ast\Statement\ResultColumnList) {
+            foreach ($rest->items as $rc) {
+                $list[] = $rc;
+            }
+        } elseif ($rest instanceof \Inilim\SqliteParser\Ast\Statement\ResultColumn) {
+            $list[] = $rest;
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\ResultColumnList($list);
+    }
+    : ResultColumn() (::T_COMMA:: SelectList())?
+    ;

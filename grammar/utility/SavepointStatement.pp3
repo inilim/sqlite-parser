@@ -1,0 +1,28 @@
+// ----------------------------------------------------------------------------
+// SAVEPOINT / RELEASE
+// ----------------------------------------------------------------------------
+
+SavepointStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $type = '';
+        $name = '';
+
+        foreach ($children as $child) {
+            if (!$child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                continue;
+            }
+            $u = \strtoupper((string) $child->value);
+            if ($u === 'SAVEPOINT' || $u === 'RELEASE') {
+                $type = $u;
+                continue;
+            }
+            $name = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\SavepointStatement($type, $name);
+    }
+    : <T_SAVEPOINT> (<T_IDENT> | <T_QUOTED_IDENT>)
+    | <T_RELEASE> (::T_SAVEPOINT::)? (<T_IDENT> | <T_QUOTED_IDENT>)
+    ;

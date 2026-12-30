@@ -1,0 +1,4 @@
+IfExistsClause
+    -> { return 'IF_EXISTS'; }
+    : ::T_IF:: ::T_EXISTS::
+    ;

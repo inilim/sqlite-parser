@@ -1,0 +1,36 @@
+PragmaName
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } elseif ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    $v = $item->value;
+                    $len = \strlen($v);
+                    if ($len >= 2) {
+                        $first = $v[0];
+                        $last  = $v[$len - 1];
+                        if ($first === '"' && $last === '"') {
+                            $v = \substr($v, 1, -1);
+                            $v = \str_replace('""', '"', $v);
+                        } elseif ($first === '`' && $last === '`') {
+                            $v = \substr($v, 1, -1);
+                            $v = \str_replace('``', '`', $v);
+                        } elseif ($first === '[' && $last === ']') {
+                            $v = \substr($v, 1, -1);
+                        }
+                    }
+                    $flat[] = $v;
+                }
+            }
+        };
+        $collect($children);
+
+        return new \Inilim\SqliteParser\Ast\Statement\IdentListWrapper($flat);
+    }
+    : <T_IDENT> (::T_DOT:: <T_IDENT>)?
+    | <T_QUOTED_IDENT> (::T_DOT:: <T_QUOTED_IDENT>)?
+    ;

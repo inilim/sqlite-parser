@@ -1,0 +1,38 @@
+PragmaValue
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        if (isset($children[0]) && $children[0] instanceof \Inilim\SqliteParser\Ast\Expression) {
+            return $children[0];
+        }
+
+        if (\count($children) === 2
+            && $children[0] instanceof \Phplrt\Contracts\Lexer\TokenInterface
+            && $children[1] instanceof \Phplrt\Contracts\Lexer\TokenInterface
+        ) {
+            $sign = (string) $children[0]->value;
+            $num  = (string) $children[1]->value;
+            $combined = $sign . $num;
+            if (\str_contains($num, '.') || \stripos($num, 'e') !== false) {
+                return new \Inilim\SqliteParser\Ast\Expression\Literal((float) $combined, 'float');
+            }
+            return new \Inilim\SqliteParser\Ast\Expression\Literal((int) $combined, 'int');
+        }
+
+        $first = $children[0] ?? null;
+        if ($first instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            return new \Inilim\SqliteParser\Ast\Expression\Literal($first->value, 'string');
+        }
+
+        return null;
+    }
+    : Literal()
+    | <T_IDENT>
+    | <T_QUOTED_IDENT>
+    | <T_ON>
+    | <T_DELETE>
+    | <T_MINUS> <T_INT>
+    | <T_PLUS> <T_INT>
+    | <T_MINUS> <T_FLOAT>
+    | <T_PLUS> <T_FLOAT>
+    ;

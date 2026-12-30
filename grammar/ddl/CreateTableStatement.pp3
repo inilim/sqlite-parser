@@ -1,0 +1,127 @@
+// ============================================================================
+// DDL: CREATE / ALTER / DROP
+//
+// Опирается на:
+//   - tokens/     — T_CREATE, T_TABLE, T_INDEX, T_VIEW, T_TRIGGER,
+//                   T_ALTER, T_DROP, T_RENAME, T_ADD, T_COLUMN, T_TO,
+//                   T_PRIMARY, T_KEY, T_FOREIGN, T_REFERENCES, T_CHECK,
+//                   T_UNIQUE, T_AUTOINCREMENT, T_CONSTRAINT, T_IF,
+//                   T_TEMP, T_TEMPORARY, T_WITHOUT, T_ROWID, T_STRICT,
+//                   T_COLLATE, T_ASC, T_DESC, T_CASCADE, T_RESTRICT,
+//                   T_NO, T_ACTION, T_BEFORE, T_AFTER, T_INSTEAD, T_OF,
+//                   T_FOR, T_EACH, T_ROW, T_BEGIN, T_END
+//   - select/     — SelectStatement, TableName, IdentList
+//   - expression/ — Expression, ExprList, Literal
+//
+// ВАЖНО: ключевые слова, которые нужны редьюсеру для определения типа
+// (PRIMARY, NOT, UNIQUE, CHECK, DEFAULT, COLLATE, AUTOINCREMENT, RENAME,
+// ADD, DROP, COLUMN, TO, TABLE, INDEX, VIEW, TRIGGER, WITHOUT, ROWID,
+// STRICT, CONSTRAINT, DELETE, UPDATE, CASCADE, RESTRICT, NULL, ACTION),
+// объявляются через <T_X> (сохраняются в $children), а не ::T_X:: (отбрасываются).
+//
+// ВАЖНО (DEFAULT): значение DEFAULT может быть НЕ только литералом.
+// В SQLite после DEFAULT допускаются:
+//   - литералы (int / float / string / NULL / TRUE / FALSE / blob);
+//   - signed-number (например, -1 или +2.5);
+//   - выражение в скобках: (expr);
+//   - CURRENT_TIME / CURRENT_DATE / CURRENT_TIMESTAMP — в грамматике
+//     они лексятся как T_IDENT и разбираются как ColumnReference;
+//   - вызов функции: datetime('now');
+//   - арифметическое выражение: 1 + 2.
+// Поэтому вместо узкого `Literal()` используется полноценный `Expression()`.
+// `Expression` уже умеет обрабатывать `( ... )` через PrimaryBase, поэтому
+// дополнительная альтернатива `( ::T_LPAREN:: Expression() ::T_RPAREN:: )`
+// не нужна и только увеличивает неоднозначность.
+//
+// ВАЖНО (CREATE INDEX): список индексируемых выражений реализован через
+// `ExprList()` — так поддерживаются оба случая:
+//   - простые идентификаторы (`a, b`) — парсятся как ColumnReference;
+//   - произвольные выражения (`json_document ->> 'subfield'`,
+//     `json_extract(data, '$.a')`) — как полноценные Expression.
+//
+// В редьюсере `CreateIndexStatement` результат нормализуется:
+// простые ColumnReference (без квалификатора таблицы) сворачиваются обратно
+// в строковые имена колонок, чтобы `columns` оставался `array<string|Expression>`.
+// Это сохраняет совместимость с `SqlPrinter` и тестами, которые для обычных
+// индексов ожидают массив имён колонок (строк), а для expression-based
+// индексов — массив Expression-узлов.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// CREATE TABLE
+// ----------------------------------------------------------------------------
+
+CreateTableStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $table            = null;
+        $ifNotExists      = false;
+        $temporary        = false;
+        $columns          = [];
+        $tableConstraints = [];
+        $withoutRowid     = false;
+        $strict           = false;
+        $asSelect         = null;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $child) {
+            if ($child === 'TEMP' || $child === 'TEMPORARY') {
+                $temporary = true;
+                continue;
+            }
+            if ($child === 'IF_NOT_EXISTS') {
+                $ifNotExists = true;
+                continue;
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\TableOptions) {
+                $withoutRowid = $child->withoutRowid;
+                $strict = $child->strict;
+                continue;
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\ColumnDefinition) {
+                $columns[] = $child;
+                continue;
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\TableConstraint) {
+                $tableConstraints[] = $child;
+                continue;
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement) {
+                $asSelect = $child;
+                continue;
+            }
+            if (\is_string($child) && $table === null) {
+                $table = $child;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\CreateTableStatement(
+            table: $table ?? '',
+            columns: $columns,
+            tableConstraints: $tableConstraints,
+            ifNotExists: $ifNotExists,
+            temporary: $temporary,
+            withoutRowid: $withoutRowid,
+            strict: $strict,
+            asSelect: $asSelect,
+        );
+    }
+    : ::T_CREATE:: TemporaryModifier()? ::T_TABLE:: IfNotExistsClause()? TableName()
+      (
+          ::T_LPAREN:: (TableItem() (::T_COMMA:: TableItem())*)? ::T_RPAREN:: TableOptions()?
+        | ::T_AS:: SelectStatement()
+      )
+    ;

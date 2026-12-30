@@ -1,0 +1,16 @@
+// ----------------------------------------------------------------------------
+// Ключевые слова: SELECT-секция (регистронезависимо, \b — граница слова).
+// ----------------------------------------------------------------------------
+
+%token T_SELECT (?i)SELECT\b
+%token T_FROM (?i)FROM\b
+%token T_WHERE (?i)WHERE\b
+%token T_ORDER (?i)ORDER\b
+%token T_GROUP (?i)GROUP\b
+%token T_BY (?i)BY\b
+%token T_HAVING (?i)HAVING\b
+%token T_LIMIT (?i)LIMIT\b
+%token T_OFFSET (?i)OFFSET\b
+%token T_AS (?i)AS\b
+%token T_DISTINCT (?i)DISTINCT\b
+%token T_ALL (?i)ALL\b

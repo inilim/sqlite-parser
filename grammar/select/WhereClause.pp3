@@ -1,0 +1,24 @@
+// ----------------------------------------------------------------------------
+// WHERE / GROUP BY / HAVING / ORDER BY / LIMIT
+// ----------------------------------------------------------------------------
+
+WhereClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $expression = null;
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $expression = $child;
+                break;
+            }
+        }
+
+        if (!$expression instanceof \Inilim\SqliteParser\Ast\Expression) {
+            throw new \LogicException('WHERE clause without expression');
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\WhereClause($expression);
+    }
+    : ::T_WHERE:: Expression()
+    ;

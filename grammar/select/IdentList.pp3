@@ -1,0 +1,16 @@
+// Список идентификаторов через запятую — возвращает IdentListWrapper.
+IdentList
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        \array_walk_recursive($children, static function ($item) use (&$flat): void {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $flat[] = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $item->value);
+            }
+        });
+
+        return new \Inilim\SqliteParser\Ast\Statement\IdentListWrapper($flat);
+    }
+    : (<T_IDENT> | <T_QUOTED_IDENT>) (::T_COMMA:: (<T_IDENT> | <T_QUOTED_IDENT>))*
+    ;

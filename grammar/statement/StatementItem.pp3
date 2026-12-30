@@ -1,0 +1,23 @@
+// ----------------------------------------------------------------------------
+// StatementItem: один элемент последовательности.
+//
+// Альтернативы:
+//   1. Инструкция с необязательной ';' — покрывает оба случая:
+//      "SELECT 1;" и "SELECT 1" (последняя без точки с запятой).
+//   2. Голая ';' — EmptyStatement.
+// ----------------------------------------------------------------------------
+StatementItem
+-> {
+    $children = \is_array($children) ? $children : [$children];
+
+    foreach ($children as $child) {
+        if ($child instanceof \Inilim\SqliteParser\Ast\Statement) {
+            return $child;
+        }
+    }
+
+    return new \Inilim\SqliteParser\Ast\Statement\EmptyStatement();
+}
+: Statement() (::T_SEMICOLON::)?
+| <T_SEMICOLON>
+;

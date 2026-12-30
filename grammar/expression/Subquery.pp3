@@ -1,0 +1,12 @@
+Subquery
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement) {
+                return new \Inilim\SqliteParser\Ast\Expression\Subquery($child);
+            }
+        }
+        return null;
+    }
+    : ::T_LPAREN:: SelectStatement() ::T_RPAREN::
+    ;

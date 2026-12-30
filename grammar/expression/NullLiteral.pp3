@@ -1,0 +1,4 @@
+NullLiteral
+    -> { return new \Inilim\SqliteParser\Ast\Expression\Literal(null, 'null'); }
+    : <T_NULL>
+    ;

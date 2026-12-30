@@ -1,0 +1,6 @@
+%token T_CASE (?i)CASE\b
+%token T_WHEN (?i)WHEN\b
+%token T_THEN (?i)THEN\b
+%token T_ELSE (?i)ELSE\b
+%token T_END (?i)END\b
+%token T_CAST (?i)CAST\b

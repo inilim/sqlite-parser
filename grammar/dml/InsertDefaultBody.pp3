@@ -1,0 +1,6 @@
+InsertDefaultBody
+    -> {
+        return new \Inilim\SqliteParser\Ast\Statement\InsertDefaultBody();
+    }
+    : ::T_DEFAULT:: ::T_VALUES::
+    ;

@@ -1,0 +1,33 @@
+FunctionCallWithOver
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $fn   = null;
+        $spec = null;
+        $name = null;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression\FunctionCall) {
+                $fn = $child;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\WindowSpecification) {
+                $spec = $child;
+            } elseif ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                if (\strtoupper((string) $child->value) === 'OVER') {
+                    continue;
+                }
+                $name = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
+            }
+        }
+
+        if ($fn === null) {
+            return null;
+        }
+        if ($spec === null && $name === null) {
+            return $fn;
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\WindowFunction($fn, $spec, $name);
+    }
+    : FunctionCall() ::T_OVER:: (WindowSpecification() | <T_IDENT> | <T_QUOTED_IDENT>)
+    | FunctionCall()
+    ;

@@ -1,0 +1,9 @@
+%token T_OVER (?i)OVER\b
+%token T_PARTITION (?i)PARTITION\b
+%token T_RANGE (?i)RANGE\b
+%token T_ROWS (?i)ROWS\b
+%token T_PRECEDING (?i)PRECEDING\b
+%token T_FOLLOWING (?i)FOLLOWING\b
+%token T_UNBOUNDED (?i)UNBOUNDED\b
+%token T_CURRENT (?i)CURRENT\b
+%token T_ROW (?i)ROW\b

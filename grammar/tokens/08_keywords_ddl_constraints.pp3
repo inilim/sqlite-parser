@@ -1,0 +1,14 @@
+%token T_PRIMARY (?i)PRIMARY\b
+%token T_KEY (?i)KEY\b
+%token T_FOREIGN (?i)FOREIGN\b
+%token T_REFERENCES (?i)REFERENCES\b
+%token T_CHECK (?i)CHECK\b
+%token T_UNIQUE (?i)UNIQUE\b
+%token T_AUTOINCREMENT (?i)AUTOINCREMENT\b
+%token T_CONSTRAINT (?i)CONSTRAINT\b
+%token T_IF (?i)IF\b
+%token T_TEMP (?i)TEMP\b
+%token T_TEMPORARY (?i)TEMPORARY\b
+%token T_WITHOUT (?i)WITHOUT\b
+%token T_ROWID (?i)ROWID\b
+%token T_STRICT (?i)STRICT\b

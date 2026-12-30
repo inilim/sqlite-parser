@@ -1,0 +1,6 @@
+%token T_LPAREN \(
+%token T_RPAREN \)
+%token T_COMMA ,
+%token T_DOT \.
+%token T_SEMICOLON \x3B
+%token T_COLON \x3A

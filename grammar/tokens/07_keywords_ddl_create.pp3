@@ -1,0 +1,11 @@
+%token T_CREATE (?i)CREATE\b
+%token T_TABLE (?i)TABLE\b
+%token T_INDEX (?i)INDEX\b
+%token T_VIEW (?i)VIEW\b
+%token T_TRIGGER (?i)TRIGGER\b
+%token T_ALTER (?i)ALTER\b
+%token T_DROP (?i)DROP\b
+%token T_RENAME (?i)RENAME\b
+%token T_ADD (?i)ADD\b
+%token T_COLUMN (?i)COLUMN\b
+%token T_TO (?i)TO\b

@@ -1,0 +1,26 @@
+WindowSpecification
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $partition = null;
+        $orderBy   = null;
+        $frame     = null;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression\ExpressionList) {
+                $partition = $child->items;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\OrderByList) {
+                $orderBy = $child->items;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\FrameSpec) {
+                $frame = $child;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\WindowSpecification(
+            partitionBy: $partition,
+            orderBy: $orderBy,
+            frame: $frame,
+        );
+    }
+    : ::T_LPAREN:: (::T_PARTITION:: ::T_BY:: ExprList())? OrderByClause()? FrameSpec()? ::T_RPAREN::
+    ;

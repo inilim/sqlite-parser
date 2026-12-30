@@ -1,0 +1,21 @@
+InsertValuesBody
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $rows = [];
+        $collect = static function ($items) use (&$collect, &$rows): void {
+            foreach ($items as $item) {
+                if ($item instanceof \Inilim\SqliteParser\Ast\Expression\ExpressionList) {
+                    $rows[] = $item->items;
+                } elseif (\is_array($item)) {
+                    $collect($item);
+                }
+            }
+        };
+        $collect($children);
+
+        return new \Inilim\SqliteParser\Ast\Statement\InsertValuesBody($rows);
+    }
+    : ::T_VALUES:: ::T_LPAREN:: ExprList() ::T_RPAREN::
+      (::T_COMMA:: ::T_LPAREN:: ExprList() ::T_RPAREN::)*
+    ;

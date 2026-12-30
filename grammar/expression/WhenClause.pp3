@@ -1,0 +1,16 @@
+WhenClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        $when = $children[0] ?? null;
+        $then = $children[1] ?? null;
+
+        if (!$when instanceof \Inilim\SqliteParser\Ast\Expression
+            || !$then instanceof \Inilim\SqliteParser\Ast\Expression
+        ) {
+            return null;
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\WhenClause($when, $then);
+    }
+    : ::T_WHEN:: Expression() ::T_THEN:: Expression()
+    ;

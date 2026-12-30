@@ -1,0 +1,6 @@
+%token T_TRUE (?i)TRUE\b
+%token T_FALSE (?i)FALSE\b
+%token T_REPLACE (?i)REPLACE\b
+%token T_IGNORE (?i)IGNORE\b
+%token T_ABORT (?i)ABORT\b
+%token T_FAIL (?i)FAIL\b

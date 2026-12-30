@@ -1,0 +1,49 @@
+ForeignKeyAction
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $type   = '';
+        $action = '';
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($item->value);
+                if ($u === 'DELETE' || $u === 'UPDATE') {
+                    $type = $u;
+                } elseif ($u === 'CASCADE') {
+                    $action = 'CASCADE';
+                } elseif ($u === 'RESTRICT') {
+                    $action = 'RESTRICT';
+                } elseif ($u === 'NULL') {
+                    $action = 'SET_NULL';
+                } elseif ($u === 'DEFAULT') {
+                    $action = 'SET_DEFAULT';
+                } elseif ($u === 'ACTION') {
+                    $action = 'NO_ACTION';
+                }
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\ForeignKeyAction($type, $action);
+    }
+    : ::T_ON:: (<T_DELETE> | <T_UPDATE>)
+      (
+          <T_CASCADE>
+        | <T_RESTRICT>
+        | ::T_SET:: <T_NULL>
+        | ::T_SET:: <T_DEFAULT>
+        | ::T_NO:: <T_ACTION>
+      )
+    ;

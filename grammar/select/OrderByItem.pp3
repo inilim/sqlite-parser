@@ -1,0 +1,16 @@
+OrderByItem
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        $expression = null;
+        $desc = false;
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $expression = $child;
+            } elseif (\is_string($child) && $child === 'DESC') {
+                $desc = true;
+            }
+        }
+        return new \Inilim\SqliteParser\Ast\Statement\OrderBy($expression, $desc);
+    }
+    : Expression() SortOrder()?
+    ;

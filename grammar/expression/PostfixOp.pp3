@@ -1,0 +1,149 @@
+PostfixOp
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        $first = $children[0] ?? null;
+
+        return function (\Inilim\SqliteParser\Ast\Expression $left) use ($children, $first): \Inilim\SqliteParser\Ast\Expression {
+            if (!$first instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                return $left;
+            }
+            $v = \strtoupper($first->value);
+
+            if ('COLLATE' === $v) {
+                $collationToken = $children[1] ?? null;
+                if ($collationToken instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    return new \Inilim\SqliteParser\Ast\Expression\CollateExpression(
+                        $left,
+                        \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $collationToken->value),
+                    );
+                }
+
+                return $left;
+            }
+
+            if ($v === '->' || $v === '->>') {
+                $right = $children[1] ?? null;
+                if ($right instanceof \Inilim\SqliteParser\Ast\Expression) {
+                    return new \Inilim\SqliteParser\Ast\Expression\BinaryOperation($v, $left, $right);
+                }
+                return $left;
+            }
+
+            if ($v === 'IS') {
+                $not = false;
+                if (isset($children[1]) && $children[1] instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    $not = \strtoupper($children[1]->value) === 'NOT';
+                }
+                return new \Inilim\SqliteParser\Ast\Expression\IsNullExpression($left, $not);
+            }
+
+            if ($v === 'LIKE') {
+                $pattern = $children[1] ?? null;
+                if ($pattern instanceof \Inilim\SqliteParser\Ast\Expression) {
+                    return new \Inilim\SqliteParser\Ast\Expression\LikeExpression($left, $pattern, false, false);
+                }
+                return $left;
+            }
+
+            if ($v === 'GLOB') {
+                $pattern = $children[1] ?? null;
+                if ($pattern instanceof \Inilim\SqliteParser\Ast\Expression) {
+                    return new \Inilim\SqliteParser\Ast\Expression\LikeExpression($left, $pattern, false, true);
+                }
+                return $left;
+            }
+
+            if ($v === 'BETWEEN') {
+                $lower = $children[1] ?? null;
+                $upper = $children[2] ?? null;
+                if ($lower instanceof \Inilim\SqliteParser\Ast\Expression
+                    && $upper instanceof \Inilim\SqliteParser\Ast\Expression
+                ) {
+                    return new \Inilim\SqliteParser\Ast\Expression\BetweenExpression($left, $lower, $upper, false);
+                }
+                return $left;
+            }
+
+            if ($v === 'IN') {
+                $listRaw = $children[1] ?? null;
+                if ($listRaw instanceof \Inilim\SqliteParser\Ast\Statement) {
+                    return new \Inilim\SqliteParser\Ast\Expression\InExpression(
+                        $left,
+                        [],
+                        false,
+                        $listRaw,
+                    );
+                }
+                $items = $listRaw instanceof \Inilim\SqliteParser\Ast\Expression\ExpressionList
+                    ? $listRaw->items
+                    : [];
+                return new \Inilim\SqliteParser\Ast\Expression\InExpression($left, $items, false);
+            }
+
+            if ($v === 'NOT') {
+                $second = $children[1] ?? null;
+                if (!$second instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    return $left;
+                }
+                $v2 = \strtoupper($second->value);
+                if ($v2 === 'LIKE') {
+                    $pattern = $children[2] ?? null;
+                    if ($pattern instanceof \Inilim\SqliteParser\Ast\Expression) {
+                        return new \Inilim\SqliteParser\Ast\Expression\LikeExpression($left, $pattern, true, false);
+                    }
+                    return $left;
+                }
+                if ($v2 === 'GLOB') {
+                    $pattern = $children[2] ?? null;
+                    if ($pattern instanceof \Inilim\SqliteParser\Ast\Expression) {
+                        return new \Inilim\SqliteParser\Ast\Expression\LikeExpression($left, $pattern, true, true);
+                    }
+                    return $left;
+                }
+                if ($v2 === 'BETWEEN') {
+                    $lower = $children[2] ?? null;
+                    $upper = $children[3] ?? null;
+                    if ($lower instanceof \Inilim\SqliteParser\Ast\Expression
+                        && $upper instanceof \Inilim\SqliteParser\Ast\Expression
+                    ) {
+                        return new \Inilim\SqliteParser\Ast\Expression\BetweenExpression($left, $lower, $upper, true);
+                    }
+                    return $left;
+                }
+                if ($v2 === 'IN') {
+                    $listRaw = $children[2] ?? null;
+                    if ($listRaw instanceof \Inilim\SqliteParser\Ast\Statement) {
+                        return new \Inilim\SqliteParser\Ast\Expression\InExpression(
+                            $left,
+                            [],
+                            true,
+                            $listRaw,
+                        );
+                    }
+                    $items = $listRaw instanceof \Inilim\SqliteParser\Ast\Expression\ExpressionList
+                        ? $listRaw->items
+                        : [];
+                    return new \Inilim\SqliteParser\Ast\Expression\InExpression($left, $items, true);
+                }
+                return $left;
+            }
+
+            return $left;
+        };
+    }
+    : <T_ARROW> Unary()
+    | <T_ARROW_TEXT> Unary()
+    | <T_COLLATE> <T_IDENT>
+    | <T_COLLATE> <T_QUOTED_IDENT>
+    | <T_IS> (<T_NOT>)? ::T_NULL::
+    | <T_LIKE> Additive()
+    | <T_GLOB> Additive()
+    | <T_BETWEEN> Additive() ::T_AND:: Additive()
+    | <T_IN> ::T_LPAREN:: ExprList()? ::T_RPAREN::
+    | <T_IN> ::T_LPAREN:: SelectStatement() ::T_RPAREN::
+    | <T_NOT> <T_LIKE> Additive()
+    | <T_NOT> <T_GLOB> Additive()
+    | <T_NOT> <T_BETWEEN> Additive() ::T_AND:: Additive()
+    | <T_NOT> <T_IN> ::T_LPAREN:: ExprList()? ::T_RPAREN::
+    | <T_NOT> <T_IN> ::T_LPAREN:: SelectStatement() ::T_RPAREN::
+    ;

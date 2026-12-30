@@ -1,0 +1,19 @@
+CastExpression
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        $expression = $children[0] ?? null;
+        $typeToken = $children[1] ?? null;
+
+        if (!$expression instanceof \Inilim\SqliteParser\Ast\Expression
+            || !$typeToken instanceof \Phplrt\Contracts\Lexer\TokenInterface
+        ) {
+            return null;
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\CastExpression(
+            $expression,
+            \strtoupper($typeToken->value),
+        );
+    }
+    : ::T_CAST:: ::T_LPAREN:: Expression() ::T_AS:: <T_IDENT> ::T_RPAREN::
+    ;

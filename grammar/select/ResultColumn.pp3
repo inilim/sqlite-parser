@@ -1,0 +1,36 @@
+ResultColumn
+    -> {
+        if ($children instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            return new \Inilim\SqliteParser\Ast\Statement\ResultColumn(
+                new \Inilim\SqliteParser\Ast\Expression\Star(),
+                null,
+            );
+        }
+
+        $children = \is_array($children) ? $children : [$children];
+
+        $expression = $children[0] ?? null;
+        $aliasToken = null;
+
+        $collect = static function ($items) use (&$collect, &$aliasToken): void {
+            foreach ($items as $item) {
+                if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    $aliasToken = $item;
+                    return;
+                }
+                if (\is_array($item)) {
+                    $collect($item);
+                }
+            }
+        };
+        $collect(\array_slice($children, 1));
+
+        $alias = $aliasToken instanceof \Phplrt\Contracts\Lexer\TokenInterface
+            ? \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $aliasToken->value)
+            : null;
+
+        return new \Inilim\SqliteParser\Ast\Statement\ResultColumn($expression, $alias);
+    }
+    : Expression() (::T_AS:: (<T_IDENT> | <T_QUOTED_IDENT>))?
+    | <T_STAR>
+    ;

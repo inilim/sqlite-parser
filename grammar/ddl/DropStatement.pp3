@@ -1,0 +1,47 @@
+// ----------------------------------------------------------------------------
+// DROP
+// ----------------------------------------------------------------------------
+
+DropStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $type     = '';
+        $name     = '';
+        $ifExists = false;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($item->value);
+                if ($u === 'TABLE' || $u === 'INDEX' || $u === 'VIEW' || $u === 'TRIGGER') {
+                    $type = $u;
+                }
+                continue;
+            }
+            if ($item === 'IF_EXISTS') {
+                $ifExists = true;
+                continue;
+            }
+            if (\is_string($item) && $name === '') {
+                $name = $item;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\DropStatement($type, $name, $ifExists);
+    }
+    : ::T_DROP:: (<T_TABLE> | <T_INDEX> | <T_VIEW> | <T_TRIGGER>)
+      IfExistsClause()? TableName()
+    ;

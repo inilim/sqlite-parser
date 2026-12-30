@@ -1,0 +1,6 @@
+%token T_LTE <=
+%token T_GTE >=
+%token T_NEQ <>|!=
+%token T_EQ ==|=
+%token T_LT <
+%token T_GT >

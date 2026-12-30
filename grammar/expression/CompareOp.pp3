@@ -1,0 +1,9 @@
+CompareOp
+    -> { return $children->value; }
+    : <T_EQ>
+    | <T_NEQ>
+    | <T_LT>
+    | <T_LTE>
+    | <T_GT>
+    | <T_GTE>
+    ;

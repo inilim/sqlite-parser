@@ -1,0 +1,99 @@
+// ----------------------------------------------------------------------------
+// CREATE TRIGGER
+// ----------------------------------------------------------------------------
+
+CreateTriggerStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $name        = '';
+        $event       = '';
+        $table       = '';
+        $timing      = 'BEFORE';
+        $updateOf    = [];
+        $forEachRow  = false;
+        $when        = null;
+        $statements  = [];
+        $ifNotExists = false;
+        $temporary   = false;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $nameSet = false;
+        $tableSet = false;
+        foreach ($flat as $item) {
+            if ($item === 'TEMP' || $item === 'TEMPORARY') {
+                $temporary = true;
+                continue;
+            }
+            if ($item === 'IF_NOT_EXISTS') {
+                $ifNotExists = true;
+                continue;
+            }
+            if ($item === 'BEFORE' || $item === 'AFTER' || $item === 'INSTEAD') {
+                $timing = $item;
+                continue;
+            }
+            if ($item === 'FOR_EACH_ROW') {
+                $forEachRow = true;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\TriggerEventInfo) {
+                $event = $item->event;
+                $updateOf = $item->updateOf;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $when = $item;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\TriggerBody) {
+                $statements = $item->statements;
+                continue;
+            }
+            if (\is_string($item)) {
+                if (!$nameSet) {
+                    $name = $item;
+                    $nameSet = true;
+                    continue;
+                }
+                if (!$tableSet) {
+                    $table = $item;
+                    $tableSet = true;
+                    continue;
+                }
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\CreateTriggerStatement(
+            name: $name,
+            event: $event,
+            table: $table,
+            timing: $timing,
+            updateOf: $updateOf,
+            forEachRow: $forEachRow,
+            when: $when,
+            statements: $statements,
+            ifNotExists: $ifNotExists,
+            temporary: $temporary,
+        );
+    }
+    : ::T_CREATE:: TemporaryModifier()? ::T_TRIGGER:: IfNotExistsClause()? TableName()
+      TriggerTiming()?
+      TriggerEvent()
+      ::T_ON:: TableName()
+      (::T_FOR:: ::T_EACH:: ::T_ROW::)?
+      (::T_WHEN:: Expression())?
+      TriggerBody()
+    ;

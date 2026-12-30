@@ -1,0 +1,51 @@
+// ----------------------------------------------------------------------------
+// EXPLAIN
+//
+// ВАЖНО: токены `QUERY` и `PLAN` объявлены через `<T_X>`, а НЕ через `::T_X::`
+// — иначе они отбрасываются из `$children`, и редуктор не может выставить
+// флаг `queryPlan = true`.
+// ----------------------------------------------------------------------------
+
+ExplainStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $statement = null;
+        $queryPlan = false;
+
+        foreach ($flat as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement) {
+                $statement = $child;
+                continue;
+            }
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper((string) $child->value);
+                if ($u === 'QUERY' || $u === 'PLAN') {
+                    $queryPlan = true;
+                }
+            }
+        }
+
+        if (!$statement instanceof \Inilim\SqliteParser\Ast\Statement) {
+            throw new \LogicException('EXPLAIN without statement');
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\ExplainStatement(
+            statement: $statement,
+            queryPlan: $queryPlan,
+        );
+    }
+    : ::T_EXPLAIN:: (<T_QUERY> <T_PLAN>)? Statement()
+    ;

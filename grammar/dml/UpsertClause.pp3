@@ -1,0 +1,42 @@
+UpsertClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $conflictTarget = null;
+        $assignments    = null;
+        $where          = null;
+        $doNothing      = false;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $conflictTarget = $child->items;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\AssignmentList) {
+                $assignments = $child->items;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\WhereClause) {
+                $where = $child->expression;
+                continue;
+            }
+
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                if (\strtoupper($child->value) === 'NOTHING') {
+                    $doNothing = true;
+                }
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\UpsertClause(
+            conflictTarget: $conflictTarget,
+            assignments: $doNothing ? null : $assignments,
+            where: $where,
+        );
+    }
+    : ::T_ON:: ::T_CONFLICT:: (::T_LPAREN:: IdentList() ::T_RPAREN::)?
+      ::T_DO:: (<T_NOTHING> | ::T_UPDATE:: ::T_SET:: AssignmentList() WhereClause()?)
+    ;

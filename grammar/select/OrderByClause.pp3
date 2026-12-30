@@ -1,0 +1,15 @@
+OrderByClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        \array_walk_recursive($children, static function ($item) use (&$flat): void {
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\OrderBy) {
+                $flat[] = $item;
+            }
+        });
+
+        return new \Inilim\SqliteParser\Ast\Statement\OrderByList($flat);
+    }
+    : ::T_ORDER:: ::T_BY:: OrderByItem() (::T_COMMA:: OrderByItem())*
+    ;

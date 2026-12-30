@@ -1,0 +1,16 @@
+TypeName
+    -> {
+        if ($children instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            return $children->value;
+        }
+        if (\is_array($children)) {
+            foreach ($children as $child) {
+                if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    return $child->value;
+                }
+            }
+        }
+        return null;
+    }
+    : <T_IDENT> (::T_LPAREN:: <T_INT> (::T_COMMA:: <T_INT>)? ::T_RPAREN::)?
+    ;

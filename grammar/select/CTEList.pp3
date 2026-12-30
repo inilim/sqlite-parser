@@ -1,0 +1,15 @@
+CTEList
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        \array_walk_recursive($children, static function ($item) use (&$flat): void {
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\CommonTableExpression) {
+                $flat[] = $item;
+            }
+        });
+
+        return $flat;
+    }
+    : CommonTableExpression() (::T_COMMA:: CommonTableExpression())*
+    ;

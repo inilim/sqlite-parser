@@ -1,0 +1,70 @@
+// ============================================================================
+// SELECT: SELECT, FROM, JOIN, CTE, WHERE, GROUP BY, ORDER BY, LIMIT
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// SELECT (этап 5)
+//
+// SelectStatement (грамматика) — точка входа для SELECT-запроса. Может быть
+// как одиночным SelectStatement, так и CompoundSelect (несколько ядер
+// объединены UNION/INTERSECT/EXCEPT).
+//
+// SelectCore — одно "ядро" SELECT без WITH/ORDER BY/LIMIT. На этапе редьюсера
+// возвращает объект SelectStatement с пустыми with/orderBy/limit.
+// ----------------------------------------------------------------------------
+
+SelectStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $with    = null;
+        $cores   = [];
+        $ops     = [];
+        $orderBy = null;
+        $limit   = null;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\WithClause) {
+                $with = $child;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\SelectStatement) {
+                $cores[] = $child;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\OrderByList) {
+                $orderBy = $child->items;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\LimitClause) {
+                $limit = [
+                    'limit' => $child->limit,
+                    'offset' => $child->offset,
+                ];
+            } elseif (\is_string($child)
+                && \in_array(\strtoupper($child), ['UNION', 'UNION ALL', 'INTERSECT', 'EXCEPT'], true)
+            ) {
+                $ops[] = $child;
+            }
+        }
+
+        if (\count($cores) === 1) {
+            $core = $cores[0];
+            return new \Inilim\SqliteParser\Ast\Statement\SelectStatement(
+                columns: $core->columns,
+                distinct: $core->distinct,
+                from: $core->from,
+                joins: $core->joins,
+                where: $core->where,
+                groupBy: $core->groupBy,
+                having: $core->having,
+                with: $with,
+                orderBy: $orderBy,
+                limit: $limit,
+            );
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\CompoundSelect(
+            selects: $cores,
+            operators: $ops,
+            with: $with,
+            orderBy: $orderBy,
+            limit: $limit,
+        );
+    }
+    : WithClause()? SelectCore() (CompoundOp() SelectCore())* OrderByClause()? LimitClause()?
+    ;

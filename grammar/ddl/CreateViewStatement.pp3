@@ -1,0 +1,67 @@
+// ----------------------------------------------------------------------------
+// CREATE VIEW
+// ----------------------------------------------------------------------------
+
+CreateViewStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $name        = '';
+        $select      = null;
+        $ifNotExists = false;
+        $temporary   = false;
+        $columns     = null;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $nameSet = false;
+        foreach ($flat as $item) {
+            if ($item === 'TEMP' || $item === 'TEMPORARY') {
+                $temporary = true;
+                continue;
+            }
+            if ($item === 'IF_NOT_EXISTS') {
+                $ifNotExists = true;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement) {
+                $select = $item;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $columns = $item->items;
+                continue;
+            }
+            if (\is_string($item) && !$nameSet) {
+                $name = $item;
+                $nameSet = true;
+                continue;
+            }
+        }
+
+        if ($select === null) {
+            throw new \LogicException('CREATE VIEW without SELECT');
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\CreateViewStatement(
+            name: $name,
+            select: $select,
+            ifNotExists: $ifNotExists,
+            temporary: $temporary,
+            columns: $columns,
+        );
+    }
+    : ::T_CREATE:: TemporaryModifier()? ::T_VIEW:: IfNotExistsClause()? TableName()
+      (::T_LPAREN:: IdentList() ::T_RPAREN::)?
+      ::T_AS:: SelectStatement()
+    ;

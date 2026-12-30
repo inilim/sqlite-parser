@@ -1,0 +1,92 @@
+// ============================================================================
+// DML: INSERT / UPDATE / DELETE / UPSERT
+//
+// Опирается на:
+//   - tokens/     — T_INSERT, T_INTO, T_VALUES, T_SET, T_UPDATE, T_DELETE,
+//                   T_DEFAULT, T_RETURNING, T_CONFLICT, T_DO, T_NOTHING,
+//                   T_OR, T_REPLACE, T_IGNORE, T_ABORT, T_FAIL, T_ROLLBACK
+//   - select/     — SelectStatement, SelectList, TableName, IdentList,
+//                   WhereClause, ResultColumnList, IdentListWrapper
+//   - expression/ — Expression, ExprList
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// INSERT
+// ----------------------------------------------------------------------------
+
+InsertStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $table          = null;
+        $orAction       = null;
+        $columns        = null;
+        $valuesBody     = null;
+        $selectBody     = null;
+        $defaultValues  = false;
+        $upsert         = null;
+        $returning      = null;
+
+        foreach ($children as $child) {
+            if (\is_string($child)) {
+                $upper = \strtoupper($child);
+                if ($orAction === null
+                    && \in_array($upper, ['REPLACE', 'IGNORE', 'ABORT', 'FAIL', 'ROLLBACK'], true)
+                ) {
+                    $orAction = $upper;
+                    continue;
+                }
+                if ($table === null) {
+                    $table = $child;
+                }
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $columns = $child->items;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\InsertValuesBody) {
+                $valuesBody = $child;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\InsertDefaultBody) {
+                $defaultValues = true;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement) {
+                $selectBody = $child;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\UpsertClause) {
+                $upsert = $child;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\ReturningClause) {
+                $returning = $child;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\InsertStatement(
+            table: $table ?? '',
+            columns: $columns,
+            rows: $valuesBody?->rows,
+            select: $selectBody,
+            defaultValues: $defaultValues,
+            orAction: $orAction,
+            upsert: $upsert,
+            returning: $returning,
+        );
+    }
+    : WithClause()? ::T_INSERT:: OrAction()? ::T_INTO:: TableName()
+      (::T_LPAREN:: IdentList() ::T_RPAREN::)?
+      InsertBody()
+      UpsertClause()?
+      ReturningClause()?
+    ;

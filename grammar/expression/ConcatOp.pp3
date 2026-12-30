@@ -1,0 +1,4 @@
+ConcatOp
+    -> { return $children->value; }
+    : <T_CONCAT>
+    ;

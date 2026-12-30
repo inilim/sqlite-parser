@@ -1,0 +1,75 @@
+// ----------------------------------------------------------------------------
+// Транзакции: BEGIN / COMMIT / END / ROLLBACK
+//
+// ВАЖНО: `END` без последующего `TRANSACTION` не считается самостоятельной
+// инструкцией — иначе возникает неоднозначность с `TriggerBody` (`BEGIN ... END`)
+// и `CASE ... END`. Для закрытия транзакции используйте `COMMIT` либо
+// `END TRANSACTION [name]`.
+// ----------------------------------------------------------------------------
+
+TransactionStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $type        = '';
+        $mode        = '';
+        $name        = null;
+        $toSavepoint = false;
+
+        foreach ($flat as $item) {
+            if (!$item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                continue;
+            }
+            $u = \strtoupper((string) $item->value);
+
+            if (\in_array($u, ['BEGIN', 'COMMIT', 'END', 'ROLLBACK'], true)) {
+                if ($type === '') {
+                    $type = $u;
+                }
+                continue;
+            }
+            if (\in_array($u, ['DEFERRED', 'IMMEDIATE', 'EXCLUSIVE'], true)) {
+                $mode = $u;
+                continue;
+            }
+            if ($u === 'TO') {
+                $toSavepoint = true;
+                continue;
+            }
+            if ($u === 'TRANSACTION' || $u === 'SAVEPOINT') {
+                continue;
+            }
+            if ($name === null) {
+                $name = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $item->value);
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\TransactionStatement(
+            type: $type,
+            mode: $mode,
+            name: $name,
+            toSavepoint: $toSavepoint,
+        );
+    }
+    : <T_BEGIN> (<T_DEFERRED> | <T_IMMEDIATE> | <T_EXCLUSIVE>)?
+      (::T_TRANSACTION:: (<T_IDENT> | <T_QUOTED_IDENT>)?)?
+    | <T_COMMIT> (::T_TRANSACTION:: (<T_IDENT> | <T_QUOTED_IDENT>)?)?
+    | <T_END> ::T_TRANSACTION:: (<T_IDENT> | <T_QUOTED_IDENT>)?
+    | <T_ROLLBACK> (::T_TRANSACTION::)?
+      (
+          <T_TO> (::T_SAVEPOINT::)? (<T_IDENT> | <T_QUOTED_IDENT>)
+        | ::T_TO:: ::T_SAVEPOINT:: (<T_IDENT> | <T_QUOTED_IDENT>)
+      )?
+    ;

@@ -1,0 +1,39 @@
+TriggerEvent
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $event = '';
+        $updateOf = [];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($item->value);
+                if ($u === 'INSERT' || $u === 'UPDATE' || $u === 'DELETE') {
+                    $event = $u;
+                }
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $updateOf = $item->items;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\TriggerEventInfo($event, $updateOf);
+    }
+    : <T_INSERT>
+    | <T_UPDATE> (::T_OF:: IdentList())?
+    | <T_DELETE>
+    ;

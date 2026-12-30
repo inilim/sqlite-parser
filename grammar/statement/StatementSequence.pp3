@@ -1,0 +1,18 @@
+// ----------------------------------------------------------------------------
+// StatementSequence: один или более StatementItem.
+// ----------------------------------------------------------------------------
+StatementSequence
+-> {
+    $children = \is_array($children) ? $children : [$children];
+
+    $flat = [];
+    \array_walk_recursive($children, static function ($item) use (&$flat): void {
+        if ($item instanceof \Inilim\SqliteParser\Ast\Statement) {
+            $flat[] = $item;
+        }
+    });
+
+    return $flat;
+}
+: StatementItem()+
+;

@@ -1,0 +1,43 @@
+JoinClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $natural = false;
+        $type    = '';
+        $table   = null;
+        $on      = null;
+        $using   = null;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($child->value);
+                if ($u === 'NATURAL') {
+                    $natural = true;
+                }
+                continue;
+            }
+            if (\is_string($child) && \in_array($child, ['INNER', 'LEFT', 'RIGHT', 'FULL', 'CROSS'], true)) {
+                $type = $child;
+                continue;
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\TableReference) {
+                $table = $child;
+                continue;
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\JoinConstraint) {
+                $on    = $child->on;
+                $using = $child->using;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\JoinClause(
+            type: $type,
+            table: $table,
+            on: $on,
+            using: $using,
+            natural: $natural,
+        );
+    }
+    : (<T_NATURAL>)? (JoinType()? (::T_OUTER::)?)? ::T_JOIN:: TableReference() (JoinConstraint()?)?
+    ;

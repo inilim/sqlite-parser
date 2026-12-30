@@ -1,0 +1,23 @@
+// ----------------------------------------------------------------------------
+// FROM + JOIN
+// ----------------------------------------------------------------------------
+
+FromClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $base  = null;
+        $joins = [];
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\TableReference && $base === null) {
+                $base = $child;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\JoinClause) {
+                $joins[] = $child;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\FromClause($base, $joins);
+    }
+    : ::T_FROM:: TableReference() (JoinClause() | CommaJoin())*
+    ;

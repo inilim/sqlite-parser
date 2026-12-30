@@ -1,0 +1,102 @@
+// ----------------------------------------------------------------------------
+// CREATE INDEX
+//
+// ВАЖНО: список индексируемых выражений парсится через `ExprList()`.
+// Это позволяет поддерживать как простые идентификаторы (`a, b`), так и
+// произвольные выражения (`data ->> '$.a'`, `json_extract(data, '$.a')`).
+//
+// В редьюсере выполняется нормализация: одиночные `ColumnReference` без
+// квалификатора таблицы сворачиваются в строковое имя колонки, чтобы
+// `CreateIndexStatement::columns` для обычных индексов оставался
+// `array<string>` (совместимость с `SqlPrinter` и тестами). Expression-узлы
+// (стрелочные операторы, вызовы функций и т.п.) остаются как есть.
+// ----------------------------------------------------------------------------
+
+CreateIndexStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $name        = '';
+        $table       = '';
+        $columns     = [];
+        $unique      = false;
+        $ifNotExists = false;
+        $where       = null;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        // Нормализует один элемент списка индексируемых выражений:
+        // простые ColumnReference без таблицы -> строковое имя колонки,
+        // всё остальное -> как есть (Expression).
+        $normalize = static function ($col) {
+            if ($col instanceof \Inilim\SqliteParser\Ast\Expression\ColumnReference
+                && $col->table === null
+            ) {
+                return $col->name;
+            }
+            return $col;
+        };
+
+        $nameSet = false;
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($item->value);
+                if ($u === 'UNIQUE') {
+                    $unique = true;
+                }
+                continue;
+            }
+            if ($item === 'IF_NOT_EXISTS') {
+                $ifNotExists = true;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $columns = $item->items;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression\ExpressionList) {
+                $columns = [];
+                foreach ($item->items as $col) {
+                    $columns[] = $normalize($col);
+                }
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $where = $item;
+                continue;
+            }
+            if (\is_string($item)) {
+                if (!$nameSet) {
+                    $name = $item;
+                    $nameSet = true;
+                } else {
+                    $table = $item;
+                }
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\CreateIndexStatement(
+            name: $name,
+            table: $table,
+            columns: $columns,
+            unique: $unique,
+            ifNotExists: $ifNotExists,
+            where: $where,
+        );
+    }
+    : ::T_CREATE:: (<T_UNIQUE>)? ::T_INDEX:: IfNotExistsClause()? TableName()
+      ::T_ON:: TableName()
+      ::T_LPAREN:: ExprList() ::T_RPAREN::
+      (::T_WHERE:: Expression())?
+    ;

@@ -1,0 +1,4 @@
+TrueLiteral
+    -> { return new \Inilim\SqliteParser\Ast\Expression\Literal(true, 'bool'); }
+    : <T_TRUE>
+    ;

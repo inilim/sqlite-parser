@@ -1,0 +1,13 @@
+%token T_JOIN (?i)JOIN\b
+%token T_INNER (?i)INNER\b
+%token T_LEFT (?i)LEFT\b
+%token T_RIGHT (?i)RIGHT\b
+%token T_FULL (?i)FULL\b
+%token T_OUTER (?i)OUTER\b
+%token T_CROSS (?i)CROSS\b
+%token T_NATURAL (?i)NATURAL\b
+%token T_ON (?i)ON\b
+%token T_USING (?i)USING\b
+%token T_UNION (?i)UNION\b
+%token T_INTERSECT (?i)INTERSECT\b
+%token T_EXCEPT (?i)EXCEPT\b

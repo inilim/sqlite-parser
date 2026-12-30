@@ -1,0 +1,18 @@
+JoinConstraint
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                return new \Inilim\SqliteParser\Ast\Statement\JoinConstraint(on: $child);
+            }
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                return new \Inilim\SqliteParser\Ast\Statement\JoinConstraint(using: $child->items);
+            }
+        }
+
+        return null;
+    }
+    : ::T_ON:: Expression()
+    | ::T_USING:: ::T_LPAREN:: IdentList() ::T_RPAREN::
+    ;

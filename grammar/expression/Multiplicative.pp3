@@ -1,0 +1,14 @@
+Multiplicative
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        $left = $children[0] ?? null;
+        if (!$left instanceof \Inilim\SqliteParser\Ast\Expression) {
+            return $left;
+        }
+        return \Inilim\SqliteParser\Grammar\Reducers::foldLeftBinaryChain(
+            $left,
+            \array_slice($children, 1),
+        );
+    }
+    : Concat() (MulOp() Concat())*
+    ;

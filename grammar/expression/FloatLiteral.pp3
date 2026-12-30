@@ -1,0 +1,4 @@
+FloatLiteral
+    -> { return new \Inilim\SqliteParser\Ast\Expression\Literal((float) $children->value, 'float'); }
+    : <T_FLOAT>
+    ;

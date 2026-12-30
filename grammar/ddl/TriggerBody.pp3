@@ -1,0 +1,22 @@
+TriggerBody
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $statements = [];
+        $collect = static function ($items) use (&$collect, &$statements): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                    continue;
+                }
+                if ($item instanceof \Inilim\SqliteParser\Ast\Statement) {
+                    $statements[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        return new \Inilim\SqliteParser\Ast\Statement\TriggerBody($statements);
+    }
+    : ::T_BEGIN:: Statement() (::T_SEMICOLON:: Statement())* ::T_SEMICOLON:: ::T_END::
+    ;

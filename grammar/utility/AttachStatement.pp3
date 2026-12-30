@@ -1,0 +1,29 @@
+// ----------------------------------------------------------------------------
+// ATTACH / DETACH
+// ----------------------------------------------------------------------------
+
+AttachStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $expression = null;
+        $schemaName = '';
+
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $expression = $child;
+                continue;
+            }
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $schemaName = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\AttachStatement(
+            expression: $expression,
+            schemaName: $schemaName,
+        );
+    }
+    : ::T_ATTACH:: (::T_DATABASE::)? Expression() ::T_AS:: (<T_IDENT> | <T_QUOTED_IDENT>)
+    ;

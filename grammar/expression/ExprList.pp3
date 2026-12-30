@@ -1,0 +1,15 @@
+ExprList
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        \array_walk_recursive($children, static function ($item) use (&$flat): void {
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $flat[] = $item;
+            }
+        });
+
+        return new \Inilim\SqliteParser\Ast\Expression\ExpressionList($flat);
+    }
+    : Expression() (::T_COMMA:: Expression())*
+    ;

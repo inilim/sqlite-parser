@@ -1,0 +1,6 @@
+MulOp
+    -> { return $children->value; }
+    : <T_STAR>
+    | <T_SLASH>
+    | <T_PERCENT>
+    ;

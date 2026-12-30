@@ -1,0 +1,7 @@
+%token T_COLLATE (?i)COLLATE\b
+%token T_ASC (?i)ASC\b
+%token T_DESC (?i)DESC\b
+%token T_CASCADE (?i)CASCADE\b
+%token T_RESTRICT (?i)RESTRICT\b
+%token T_NO (?i)NO\b
+%token T_ACTION (?i)ACTION\b

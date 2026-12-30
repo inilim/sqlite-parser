@@ -1,0 +1,16 @@
+ReturningClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $columns = [];
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\ResultColumnList) {
+                $columns = $child->items;
+                break;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\ReturningClause($columns);
+    }
+    : ::T_RETURNING:: SelectList()
+    ;

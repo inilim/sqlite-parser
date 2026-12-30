@@ -1,0 +1,16 @@
+DetachStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $schemaName = '';
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $schemaName = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
+                break;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\DetachStatement($schemaName);
+    }
+    : ::T_DETACH:: (::T_DATABASE::)? (<T_IDENT> | <T_QUOTED_IDENT>)
+    ;

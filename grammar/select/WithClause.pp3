@@ -1,0 +1,29 @@
+// ----------------------------------------------------------------------------
+// WITH
+// ----------------------------------------------------------------------------
+
+WithClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $recursive = false;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                if (\strtoupper($child->value) === 'RECURSIVE') {
+                    $recursive = true;
+                }
+            }
+        }
+
+        $ctes = [];
+        \array_walk_recursive($children, static function ($item) use (&$ctes): void {
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\CommonTableExpression) {
+                $ctes[] = $item;
+            }
+        });
+
+        return new \Inilim\SqliteParser\Ast\Statement\WithClause($recursive, $ctes);
+    }
+    : ::T_WITH:: (<T_RECURSIVE>)? CTEList()
+    ;

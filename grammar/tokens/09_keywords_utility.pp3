@@ -1,0 +1,4 @@
+%token T_PRAGMA (?i)PRAGMA\b
+%token T_ATTACH (?i)ATTACH\b
+%token T_DETACH (?i)DETACH\b
+%token T_DATABASE (?i)DATABASE\b

@@ -1,0 +1,6 @@
+%token T_RETURNING (?i)RETURNING\b
+%token T_CONFLICT (?i)CONFLICT\b
+%token T_DO (?i)DO\b
+%token T_NOTHING (?i)NOTHING\b
+%token T_RECURSIVE (?i)RECURSIVE\b
+%token T_WITH (?i)WITH\b

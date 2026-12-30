@@ -1,0 +1,20 @@
+HavingClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $expression = null;
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $expression = $child;
+                break;
+            }
+        }
+
+        if (!$expression instanceof \Inilim\SqliteParser\Ast\Expression) {
+            throw new \LogicException('HAVING clause without expression');
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\HavingClause($expression);
+    }
+    : ::T_HAVING:: Expression()
+    ;

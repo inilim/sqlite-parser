@@ -1,0 +1,45 @@
+FunctionCall
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $nameToken = $children[0] ?? null;
+        if (!$nameToken instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            return null;
+        }
+        $name = $nameToken->value;
+
+        $distinct = false;
+        $args = [];
+
+        foreach (\array_slice($children, 1) as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $v = \strtoupper($item->value);
+                if ($v === 'DISTINCT') {
+                    $distinct = true;
+                    continue;
+                }
+                if ($v === 'ALL') {
+                    $distinct = false;
+                    continue;
+                }
+                if ($item->value === '*') {
+                    $args[] = new \Inilim\SqliteParser\Ast\Expression\Star();
+                    continue;
+                }
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression\ExpressionList) {
+                foreach ($item->items as $arg) {
+                    $args[] = $arg;
+                }
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $args[] = $item;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\FunctionCall($name, $args, $distinct);
+    }
+    : <T_IDENT> ::T_LPAREN:: (<T_DISTINCT> | <T_ALL>)? (ExprList() | <T_STAR>)? ::T_RPAREN::
+    ;

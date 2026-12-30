@@ -1,0 +1,39 @@
+FrameBound
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $prefix = '';
+        $expr   = null;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($child->value);
+                if ($u === 'UNBOUNDED') {
+                    $prefix = 'UNBOUNDED';
+                } elseif ($u === 'CURRENT') {
+                    $prefix = 'CURRENT';
+                } elseif ($u === 'ROW') {
+                    $prefix .= '_ROW';
+                } elseif ($u === 'PRECEDING') {
+                    $prefix .= '_PRECEDING';
+                } elseif ($u === 'FOLLOWING') {
+                    $prefix .= '_FOLLOWING';
+                }
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $expr = $child;
+            }
+        }
+
+        if ($expr !== null) {
+            $direction = \strpos($prefix, 'FOLLOWING') !== false ? 'FOLLOWING' : 'PRECEDING';
+            return new \Inilim\SqliteParser\Ast\Statement\FrameBound('EXPR_' . $direction, $expr);
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\FrameBound($prefix);
+    }
+    : <T_UNBOUNDED> <T_PRECEDING>
+    | <T_UNBOUNDED> <T_FOLLOWING>
+    | <T_CURRENT> <T_ROW>
+    | Additive() <T_PRECEDING>
+    | Additive() <T_FOLLOWING>
+    ;

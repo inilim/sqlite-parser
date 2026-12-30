@@ -1,0 +1,36 @@
+TableOptions
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $withoutRowid = false;
+        $strict = false;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($item->value);
+                if ($u === 'WITHOUT') {
+                    $withoutRowid = true;
+                } elseif ($u === 'STRICT') {
+                    $strict = true;
+                }
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\TableOptions($withoutRowid, $strict);
+    }
+    : <T_WITHOUT> ::T_ROWID:: (::T_COMMA:: <T_STRICT>)?
+    | ::T_COMMA:: <T_STRICT>
+    | <T_STRICT>
+    ;

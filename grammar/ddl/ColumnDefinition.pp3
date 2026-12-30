@@ -1,0 +1,47 @@
+// ----------------------------------------------------------------------------
+// ColumnDefinition
+// ----------------------------------------------------------------------------
+
+ColumnDefinition
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $name        = null;
+        $type        = null;
+        $constraints = [];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\ColumnConstraint) {
+                $constraints[] = $item;
+                continue;
+            }
+            if (\is_string($item)) {
+                if ($name === null) {
+                    $name = $item;
+                } elseif ($type === null) {
+                    $type = $item;
+                }
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\ColumnDefinition(
+            name: $name ?? '',
+            type: $type,
+            constraints: $constraints,
+        );
+    }
+    : TableName() TypeName()? ColumnConstraint()*
+    ;

@@ -1,0 +1,22 @@
+CommaJoin
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $table = null;
+        foreach ($children as $child) {
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\TableReference) {
+                $table = $child;
+                break;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\JoinClause(
+            type: 'CROSS',
+            table: $table,
+            on: null,
+            using: null,
+            natural: false,
+        );
+    }
+    : ::T_COMMA:: TableReference()
+    ;

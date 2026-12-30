@@ -1,0 +1,9 @@
+%token T_BEGIN (?i)BEGIN\b
+%token T_DEFERRED (?i)DEFERRED\b
+%token T_IMMEDIATE (?i)IMMEDIATE\b
+%token T_EXCLUSIVE (?i)EXCLUSIVE\b
+%token T_TRANSACTION (?i)TRANSACTION\b
+%token T_COMMIT (?i)COMMIT\b
+%token T_ROLLBACK (?i)ROLLBACK\b
+%token T_SAVEPOINT (?i)SAVEPOINT\b
+%token T_RELEASE (?i)RELEASE\b

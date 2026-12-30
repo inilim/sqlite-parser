@@ -1,0 +1,84 @@
+LimitClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $hasComma = false;
+        $rawInts = [];
+        $pendingSign = '';
+
+        foreach ($flat as $item) {
+            if (!$item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                continue;
+            }
+            $value = (string) $item->value;
+
+            if ('+' === $value || '-' === $value) {
+                $pendingSign = $value;
+                continue;
+            }
+
+            if ($value === ',') {
+                $hasComma = true;
+                $pendingSign = '';
+                continue;
+            }
+            if (\strtoupper($value) === 'OFFSET') {
+                $pendingSign = '';
+                continue;
+            }
+
+            $rawInts[] = $pendingSign . $value;
+            $pendingSign = '';
+        }
+
+        $toInt = static function (string $raw): int {
+            $sign = 1;
+            if (\str_starts_with($raw, '-')) {
+                $sign = -1;
+                $raw = \substr($raw, 1);
+            } elseif (\str_starts_with($raw, '+')) {
+                $raw = \substr($raw, 1);
+            }
+
+            if (\str_starts_with($raw, '0x') || \str_starts_with($raw, '0X')) {
+                $value = (int) \hexdec(\substr($raw, 2));
+            } elseif (\str_starts_with($raw, '0b') || \str_starts_with($raw, '0B')) {
+                $value = (int) \bindec(\substr($raw, 2));
+            } else {
+                $value = (int) $raw;
+            }
+
+            return $sign * $value;
+        };
+
+        $first = isset($rawInts[0]) ? $toInt($rawInts[0]) : 0;
+        $second = isset($rawInts[1]) ? $toInt($rawInts[1]) : null;
+
+        if ($hasComma) {
+            // SQLite: LIMIT offset, count
+            $offset = $first;
+            $limit = $second ?? 0;
+        } else {
+            // LIMIT count [OFFSET offset]
+            $limit = $first;
+            $offset = $second;
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\LimitClause($limit, $offset);
+    }
+    : ::T_LIMIT:: (<T_MINUS> | <T_PLUS>)? <T_INT> <T_OFFSET> (<T_MINUS> | <T_PLUS>)? <T_INT>
+    | ::T_LIMIT:: (<T_MINUS> | <T_PLUS>)? <T_INT> <T_COMMA> (<T_MINUS> | <T_PLUS>)? <T_INT>
+    | ::T_LIMIT:: (<T_MINUS> | <T_PLUS>)? <T_INT>
+    ;

@@ -1,0 +1,39 @@
+// ----------------------------------------------------------------------------
+// DELETE
+// ----------------------------------------------------------------------------
+
+DeleteStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $table     = null;
+        $where     = null;
+        $returning = null;
+
+        foreach ($children as $child) {
+            if (\is_string($child)) {
+                if ($table === null) {
+                    $table = $child;
+                }
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\WhereClause) {
+                $where = $child->expression;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\ReturningClause) {
+                $returning = $child;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\DeleteStatement(
+            table: $table ?? '',
+            where: $where,
+            returning: $returning,
+        );
+    }
+    : WithClause()? ::T_DELETE:: ::T_FROM:: TableName() WhereClause()? ReturningClause()?
+    ;

@@ -3,25 +3,183 @@
 // ============================================================================
 // Грамматика SQLite 3.54 для phplrt
 //
-// Этот файл — точка сборки. Все правила разбиты на тематические подфайлы,
-// чтобы сократить контекст для LLM и упростить навигацию:
+// Точка сборки. Все правила разбиты на маленькие тематические файлы:
 //
-//   tokens.pp3      — лексика: %token, %skip, комментарии
-//   statement.pp3   — Script, StatementList, Statement (корневые узлы)
-//   select.pp3      — SELECT, FROM, JOIN, WITH, WHERE, GROUP BY, ORDER BY, LIMIT
-//   expression.pp3  — выражения, приоритеты, функции, CAST, CASE, литералы
-//   dml.pp3         — INSERT / UPDATE / DELETE / UPSERT
-//   ddl.pp3         — CREATE / ALTER / DROP
-//   utility.pp3     — PRAGMA, ATTACH/DETACH, транзакции, SAVEPOINT, EXPLAIN
+//   tokens/      — лексика: комментарии, ключевые слова, литералы,
+//                  параметры, идентификатор, операторы, пробелы
+//   statement/   — Script, StatementSequence, StatementItem, Statement
+//   select/      — SELECT, FROM, JOIN, WITH, WHERE, GROUP BY, ORDER BY, LIMIT
+//   expression/  — выражения, приоритеты, функции, CAST, CASE, литералы
+//   dml/         — INSERT / UPDATE / DELETE / UPSERT
+//   ddl/         — CREATE / ALTER / DROP
+//   utility/     — PRAGMA, ATTACH/DETACH, транзакции, SAVEPOINT, EXPLAIN
 //
-// Порядок включения важен только для лексера: токены объявляются первыми,
-// чтобы многосимвольные операторы и ключевые слова выигрывали у T_IDENT.
+// Порядок включения важен, прежде всего для лексера: токены объявляются
+// первыми, чтобы многосимвольные операторы и ключевые слова выигрывали
+// у T_IDENT и односимвольных операторов.
 // ============================================================================
 
-%include tokens.pp3
-%include statement.pp3
-%include select.pp3
-%include expression.pp3
-%include dml.pp3
-%include ddl.pp3
-%include utility.pp3
+// ----------------------------------------------------------------------------
+// Лексика
+// ----------------------------------------------------------------------------
+
+%include tokens/01_comments.pp3
+%include tokens/02_keywords_query.pp3
+%include tokens/03_keywords_expression.pp3
+%include tokens/04_keywords_case_cast.pp3
+%include tokens/05_keywords_join_compound.pp3
+%include tokens/06_keywords_dml.pp3
+%include tokens/07_keywords_ddl_create.pp3
+%include tokens/08_keywords_ddl_constraints.pp3
+%include tokens/09_keywords_utility.pp3
+%include tokens/10_keywords_transaction.pp3
+%include tokens/11_keywords_explain.pp3
+%include tokens/12_keywords_upsert_cte.pp3
+%include tokens/13_keywords_window.pp3
+%include tokens/14_keywords_bool_replace.pp3
+%include tokens/15_keywords_trigger.pp3
+%include tokens/16_keywords_ordering.pp3
+%include tokens/17_literals.pp3
+%include tokens/18_parameters.pp3
+%include tokens/19_identifier.pp3
+%include tokens/20_operators_compound_shift.pp3
+%include tokens/21_operators_compare.pp3
+%include tokens/22_operators_bits_plus.pp3
+%include tokens/23_operators_arrows_minus.pp3
+%include tokens/24_operators_multiplicative.pp3
+%include tokens/25_operators_punctuation.pp3
+%include tokens/26_whitespace.pp3
+
+// ----------------------------------------------------------------------------
+// Корневые инструкции
+// ----------------------------------------------------------------------------
+
+%include statement/Script.pp3
+%include statement/StatementSequence.pp3
+%include statement/StatementItem.pp3
+%include statement/Statement.pp3
+
+// ----------------------------------------------------------------------------
+// SELECT
+// ----------------------------------------------------------------------------
+
+%include select/SelectStatement.pp3
+%include select/SelectCore.pp3
+%include select/DistinctModifier.pp3
+%include select/CompoundOp.pp3
+%include select/WithClause.pp3
+%include select/CTEList.pp3
+%include select/CommonTableExpression.pp3
+%include select/IdentList.pp3
+%include select/SelectList.pp3
+%include select/ResultColumn.pp3
+%include select/FromClause.pp3
+%include select/CommaJoin.pp3
+%include select/JoinClause.pp3
+%include select/JoinType.pp3
+%include select/JoinConstraint.pp3
+%include select/TableReference.pp3
+%include select/TableName.pp3
+%include select/WhereClause.pp3
+%include select/GroupByClause.pp3
+%include select/HavingClause.pp3
+%include select/OrderByClause.pp3
+%include select/OrderByItem.pp3
+%include select/LimitClause.pp3
+
+// ----------------------------------------------------------------------------
+// Выражения
+// ----------------------------------------------------------------------------
+
+%include expression/Expression.pp3
+%include expression/OrExpr.pp3
+%include expression/AndExpr.pp3
+%include expression/NotExpr.pp3
+%include expression/Comparison.pp3
+%include expression/CompareOp.pp3
+%include expression/Additive.pp3
+%include expression/AddOp.pp3
+%include expression/Multiplicative.pp3
+%include expression/MulOp.pp3
+%include expression/Concat.pp3
+%include expression/ConcatOp.pp3
+%include expression/Unary.pp3
+%include expression/Primary.pp3
+%include expression/PrimaryBase.pp3
+%include expression/Subquery.pp3
+%include expression/ExistsExpression.pp3
+%include expression/FunctionCallWithOver.pp3
+%include expression/WindowSpecification.pp3
+%include expression/FrameSpec.pp3
+%include expression/FrameBound.pp3
+%include expression/PostfixOp.pp3
+%include expression/ExprList.pp3
+%include expression/Literal.pp3
+%include expression/Parameter.pp3
+%include expression/IntLiteral.pp3
+%include expression/FloatLiteral.pp3
+%include expression/StringLiteral.pp3
+%include expression/NullLiteral.pp3
+%include expression/TrueLiteral.pp3
+%include expression/FalseLiteral.pp3
+%include expression/ColumnReference.pp3
+%include expression/FunctionCall.pp3
+%include expression/CastExpression.pp3
+%include expression/CaseExpression.pp3
+%include expression/WhenClause.pp3
+
+// ----------------------------------------------------------------------------
+// DML
+// ----------------------------------------------------------------------------
+
+%include dml/InsertStatement.pp3
+%include dml/InsertBody.pp3
+%include dml/InsertValuesBody.pp3
+%include dml/InsertDefaultBody.pp3
+%include dml/OrAction.pp3
+%include dml/UpsertClause.pp3
+%include dml/ReturningClause.pp3
+%include dml/UpdateStatement.pp3
+%include dml/DeleteStatement.pp3
+%include dml/Assignment.pp3
+%include dml/AssignmentList.pp3
+
+// ----------------------------------------------------------------------------
+// DDL
+// ----------------------------------------------------------------------------
+
+%include ddl/CreateTableStatement.pp3
+%include ddl/TemporaryModifier.pp3
+%include ddl/IfNotExistsClause.pp3
+%include ddl/IfExistsClause.pp3
+%include ddl/TableOptions.pp3
+%include ddl/TableItem.pp3
+%include ddl/ColumnDefinition.pp3
+%include ddl/TypeName.pp3
+%include ddl/ColumnConstraint.pp3
+%include ddl/SortOrder.pp3
+%include ddl/ConflictClause.pp3
+%include ddl/ReferencesClause.pp3
+%include ddl/ForeignKeyAction.pp3
+%include ddl/TableConstraint.pp3
+%include ddl/CreateIndexStatement.pp3
+%include ddl/CreateViewStatement.pp3
+%include ddl/CreateTriggerStatement.pp3
+%include ddl/TriggerTiming.pp3
+%include ddl/TriggerEvent.pp3
+%include ddl/TriggerBody.pp3
+%include ddl/AlterTableStatement.pp3
+%include ddl/DropStatement.pp3
+
+// ----------------------------------------------------------------------------
+// Утилитарные инструкции
+// ----------------------------------------------------------------------------
+
+%include utility/PragmaStatement.pp3
+%include utility/PragmaName.pp3
+%include utility/PragmaValue.pp3
+%include utility/AttachStatement.pp3
+%include utility/DetachStatement.pp3
+%include utility/TransactionStatement.pp3
+%include utility/SavepointStatement.pp3
+%include utility/ExplainStatement.pp3

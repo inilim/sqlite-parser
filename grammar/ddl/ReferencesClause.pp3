@@ -1,0 +1,51 @@
+ReferencesClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $table    = null;
+        $columns  = null;
+        $onDelete = null;
+        $onUpdate = null;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $tableSet = false;
+        foreach ($flat as $item) {
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $columns = $item->items;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\ForeignKeyAction) {
+                if ($item->type === 'DELETE') {
+                    $onDelete = $item->action;
+                } elseif ($item->type === 'UPDATE') {
+                    $onUpdate = $item->action;
+                }
+                continue;
+            }
+            if (\is_string($item) && !$tableSet) {
+                $table = $item;
+                $tableSet = true;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\ForeignKeyClause(
+            table: $table ?? '',
+            columns: $columns,
+            onDelete: $onDelete,
+            onUpdate: $onUpdate,
+        );
+    }
+    : ::T_REFERENCES:: TableName() (::T_LPAREN:: IdentList() ::T_RPAREN::)? ForeignKeyAction()*
+    ;

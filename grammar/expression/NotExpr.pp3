@@ -1,0 +1,14 @@
+NotExpr
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        if (isset($children[0]) && $children[0] instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            $operand = $children[1] ?? null;
+            return $operand instanceof \Inilim\SqliteParser\Ast\Expression
+                ? new \Inilim\SqliteParser\Ast\Expression\UnaryOperation('NOT', $operand)
+                : null;
+        }
+        return $children[0] ?? null;
+    }
+    : <T_NOT> NotExpr()
+    | Comparison()
+    ;

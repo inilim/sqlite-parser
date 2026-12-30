@@ -1,0 +1,16 @@
+ConflictClause
+    -> {
+        if ($children instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            return \strtoupper($children->value);
+        }
+        if (\is_array($children)) {
+            foreach ($children as $c) {
+                if ($c instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    return \strtoupper($c->value);
+                }
+            }
+        }
+        return '';
+    }
+    : ::T_ON:: ::T_CONFLICT:: (<T_ROLLBACK> | <T_ABORT> | <T_FAIL> | <T_IGNORE> | <T_REPLACE>)
+    ;

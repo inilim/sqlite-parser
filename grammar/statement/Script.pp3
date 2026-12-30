@@ -1,0 +1,37 @@
+// ============================================================================
+// Точка входа и список инструкций
+//
+// Синтаксис редукторов phplrt 4.x: RuleName -> { ... } : ... ;
+// Пустая альтернатива выражается через ? (zero or one) или * (zero or more),
+// а не через %empty — директива %empty в PP3 не поддерживается.
+//
+// StatementItem обрабатывает два случая:
+//   1. Statement() с необязательной завершающей ';' — инструкция;
+//   2. <T_SEMICOLON> — «голая» точка с запятой → EmptyStatement.
+//
+// Использование (::T_SEMICOLON::)? внутри одной альтернативы устраняет
+// неоднозначность, которая возникала при разделении на две альтернативы
+// (Statement() ::T_SEMICOLON:: | Statement()).
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Точка входа: Script
+// ----------------------------------------------------------------------------
+Script
+-> {
+    if ($children === null) {
+        return new \Inilim\SqliteParser\Ast\Script([]);
+    }
+
+    if (\is_array($children)) {
+        return new \Inilim\SqliteParser\Ast\Script($children);
+    }
+
+    if ($children instanceof \Inilim\SqliteParser\Ast\Statement) {
+        return new \Inilim\SqliteParser\Ast\Script([$children]);
+    }
+
+    return new \Inilim\SqliteParser\Ast\Script([]);
+}
+: StatementSequence()?
+;

@@ -1,0 +1,33 @@
+CaseExpression
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $subject = null;
+        $i = 0;
+        if (isset($children[0]) && $children[0] instanceof \Inilim\SqliteParser\Ast\Expression) {
+            $subject = $children[0];
+            $i = 1;
+        }
+
+        $whens = [];
+        $else = null;
+        $count = \count($children);
+        while ($i < $count) {
+            $item = $children[$i];
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression\WhenClause) {
+                $whens[] = $item;
+                $i++;
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $else = $item;
+                $i++;
+                continue;
+            }
+            $i++;
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\CaseExpression($subject, $whens, $else);
+    }
+    : ::T_CASE:: Expression()? (WhenClause())+ (::T_ELSE:: Expression())? ::T_END::
+    ;

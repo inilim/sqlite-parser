@@ -1,0 +1,4 @@
+IfNotExistsClause
+    -> { return 'IF_NOT_EXISTS'; }
+    : ::T_IF:: ::T_NOT:: ::T_EXISTS::
+    ;

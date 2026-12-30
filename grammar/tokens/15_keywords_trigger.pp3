@@ -1,0 +1,6 @@
+%token T_FOR (?i)FOR\b
+%token T_EACH (?i)EACH\b
+%token T_BEFORE (?i)BEFORE\b
+%token T_AFTER (?i)AFTER\b
+%token T_INSTEAD (?i)INSTEAD\b
+%token T_OF (?i)OF\b

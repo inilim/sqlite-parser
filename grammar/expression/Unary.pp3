@@ -1,0 +1,18 @@
+Unary
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        if (isset($children[0]) && $children[0] instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+            $operand = $children[1] ?? null;
+            if ($operand instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $op = \strtoupper($children[0]->value);
+                return new \Inilim\SqliteParser\Ast\Expression\UnaryOperation($op, $operand);
+            }
+            return null;
+        }
+        return $children[0] ?? null;
+    }
+    : <T_PLUS> Unary()
+    | <T_MINUS> Unary()
+    | <T_TILDE> Unary()
+    | Primary()
+    ;

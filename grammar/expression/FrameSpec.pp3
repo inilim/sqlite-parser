@@ -1,0 +1,30 @@
+FrameSpec
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $unit   = '';
+        $bounds = [];
+
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($child->value);
+                if (\in_array($u, ['ROWS', 'RANGE'], true)) {
+                    $unit = $u;
+                }
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\FrameBound) {
+                $bounds[] = $child;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\FrameSpec(
+            unit: $unit,
+            start: $bounds[0],
+            end: $bounds[1] ?? null,
+        );
+    }
+    : (<T_ROWS> | <T_RANGE>)
+      (
+          ::T_BETWEEN:: FrameBound() ::T_AND:: FrameBound()
+        | FrameBound()
+      )
+    ;

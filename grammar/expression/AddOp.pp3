@@ -1,0 +1,5 @@
+AddOp
+    -> { return $children->value; }
+    : <T_PLUS>
+    | <T_MINUS>
+    ;

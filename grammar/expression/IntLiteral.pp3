@@ -1,0 +1,4 @@
+IntLiteral
+    -> { return new \Inilim\SqliteParser\Ast\Expression\Literal((int) $children->value, 'int'); }
+    : <T_INT>
+    ;

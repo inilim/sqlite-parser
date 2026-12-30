@@ -1,0 +1,26 @@
+CommonTableExpression
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $name    = null;
+        $columns = null;
+        $query   = null;
+
+        foreach ($children as $child) {
+            if (\is_string($child) && $name === null) {
+                $name = $child;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $columns = $child->items;
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement) {
+                $query = $child;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\CommonTableExpression(
+            name: $name ?? '',
+            columns: $columns,
+            query: $query,
+        );
+    }
+    : TableName() (::T_LPAREN:: IdentList() ::T_RPAREN::)? ::T_AS:: ::T_LPAREN:: SelectStatement() ::T_RPAREN::
+    ;

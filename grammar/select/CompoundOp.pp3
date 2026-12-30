@@ -1,0 +1,20 @@
+CompoundOp
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        $v = '';
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($child->value);
+                if ($u === 'ALL') {
+                    $v .= ' ALL';
+                } else {
+                    $v = $u;
+                }
+            }
+        }
+        return \trim($v);
+    }
+    : <T_UNION> (<T_ALL>)?
+    | <T_INTERSECT>
+    | <T_EXCEPT>
+    ;

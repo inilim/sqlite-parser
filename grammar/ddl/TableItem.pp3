@@ -1,0 +1,4 @@
+TableItem
+    : TableConstraint()
+    | ColumnDefinition()
+    ;

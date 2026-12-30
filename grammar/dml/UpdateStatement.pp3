@@ -1,0 +1,58 @@
+// ----------------------------------------------------------------------------
+// UPDATE
+// ----------------------------------------------------------------------------
+
+UpdateStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $table       = null;
+        $orAction    = null;
+        $assignments = [];
+        $where       = null;
+        $returning   = null;
+
+        foreach ($children as $child) {
+            if (\is_string($child)) {
+                $upper = \strtoupper($child);
+                if ($orAction === null
+                    && \in_array($upper, ['REPLACE', 'IGNORE', 'ABORT', 'FAIL', 'ROLLBACK'], true)
+                ) {
+                    $orAction = $upper;
+                    continue;
+                }
+                if ($table === null) {
+                    $table = $child;
+                }
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\AssignmentList) {
+                $assignments = $child->items;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\WhereClause) {
+                $where = $child->expression;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Statement\ReturningClause) {
+                $returning = $child;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\UpdateStatement(
+            table: $table ?? '',
+            assignments: $assignments,
+            where: $where,
+            orAction: $orAction,
+            returning: $returning,
+        );
+    }
+    : WithClause()? ::T_UPDATE:: OrAction()? TableName()
+      ::T_SET:: AssignmentList()
+      FromClause()?
+      WhereClause()? ReturningClause()?
+    ;

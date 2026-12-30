@@ -1,0 +1,9 @@
+TemporaryModifier
+    -> {
+        return $children instanceof \Phplrt\Contracts\Lexer\TokenInterface
+            ? \strtoupper($children->value)
+            : 'TEMP';
+    }
+    : <T_TEMP>
+    | <T_TEMPORARY>
+    ;

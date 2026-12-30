@@ -1,0 +1,15 @@
+PrimaryBase
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+        return $children[0] ?? null;
+    }
+    : Subquery()
+    | ExistsExpression()
+    | ::T_LPAREN:: Expression() ::T_RPAREN::
+    | CastExpression()
+    | CaseExpression()
+    | FunctionCallWithOver()
+    | Literal()
+    | Parameter()
+    | ColumnReference()
+    ;

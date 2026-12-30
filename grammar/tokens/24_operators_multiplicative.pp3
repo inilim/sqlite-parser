@@ -1,0 +1,3 @@
+%token T_STAR \*
+%token T_SLASH \x2F
+%token T_PERCENT \x25

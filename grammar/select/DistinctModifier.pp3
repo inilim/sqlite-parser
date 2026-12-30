@@ -1,0 +1,9 @@
+DistinctModifier
+    -> {
+        return $children instanceof \Phplrt\Contracts\Lexer\TokenInterface
+            ? \strtoupper($children->value)
+            : '';
+    }
+    : <T_DISTINCT>
+    | <T_ALL>
+    ;

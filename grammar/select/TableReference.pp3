@@ -1,0 +1,55 @@
+TableReference
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $name          = null;
+        $alias         = null;
+        $subquery      = null;
+        $columnAliases = [];
+
+        $first = $children[0] ?? null;
+        if (\is_string($first)) {
+            $name = $first;
+        } elseif ($first instanceof \Inilim\SqliteParser\Ast\Statement) {
+            $subquery = $first;
+        } elseif ($first instanceof \Inilim\SqliteParser\Ast\Expression\FunctionCall) {
+            $name = $first->name;
+        }
+
+        $collectAliases = static function ($items) use (&$collectAliases, &$columnAliases, &$alias): void {
+            foreach ($items as $item) {
+                if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    if ($alias === null) {
+                        $alias = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $item->value);
+                    }
+                } elseif (\is_string($item)) {
+                    $columnAliases[] = $item;
+                } elseif (\is_array($item)) {
+                    $collectAliases($item);
+                }
+            }
+        };
+
+        foreach (\array_slice($children, 1) as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $alias = \Inilim\SqliteParser\Grammar\Reducers::unquoteIdentifier((string) $child->value);
+            } elseif ($child instanceof \Inilim\SqliteParser\Ast\Statement\IdentListWrapper) {
+                $columnAliases = $child->items;
+            } elseif (\is_string($child)) {
+                $columnAliases[] = $child;
+            } elseif (\is_array($child)) {
+                $collectAliases($child);
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\TableReference(
+            name: $name,
+            alias: $alias,
+            subquery: $subquery,
+            columnAliases: $columnAliases === [] ? null : $columnAliases,
+        );
+    }
+    : FunctionCall() ((::T_AS::)? (<T_IDENT> | <T_QUOTED_IDENT>))? (::T_LPAREN:: IdentList() ::T_RPAREN::)?
+    | TableName() ((::T_AS::)? (<T_IDENT> | <T_QUOTED_IDENT>))? (::T_LPAREN:: IdentList() ::T_RPAREN::)?
+    | ::T_LPAREN:: SelectStatement() ::T_RPAREN:: ((::T_AS::)? (<T_IDENT> | <T_QUOTED_IDENT>))? (::T_LPAREN:: IdentList() ::T_RPAREN::)?
+    ;

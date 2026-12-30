@@ -1,0 +1,39 @@
+// ----------------------------------------------------------------------------
+// Assignment
+// ----------------------------------------------------------------------------
+
+Assignment
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $column = '';
+        $value  = null;
+
+        foreach ($children as $child) {
+            if ($child instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $v   = $child->value;
+                $len = \strlen($v);
+                if ($len >= 2) {
+                    $first = $v[0];
+                    $last  = $v[$len - 1];
+                    if (($first === '"' && $last === '"') || ($first === '`' && $last === '`')) {
+                        $v = \substr($v, 1, -1);
+                        $v = \str_replace($first . $first, $first, $v);
+                    } elseif ($first === '[' && $last === ']') {
+                        $v = \substr($v, 1, -1);
+                    }
+                }
+                $column = $v;
+                continue;
+            }
+
+            if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $value = $child;
+                continue;
+            }
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\Assignment($column, $value);
+    }
+    : (<T_IDENT> | <T_QUOTED_IDENT>) ::T_EQ:: Expression()
+    ;

@@ -1,0 +1,15 @@
+AssignmentList
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        \array_walk_recursive($children, static function ($item) use (&$flat): void {
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\Assignment) {
+                $flat[] = $item;
+            }
+        });
+
+        return new \Inilim\SqliteParser\Ast\Statement\AssignmentList($flat);
+    }
+    : Assignment() (::T_COMMA:: Assignment())*
+    ;

@@ -1,0 +1,87 @@
+// ----------------------------------------------------------------------------
+// ALTER TABLE
+// ----------------------------------------------------------------------------
+
+AlterTableStatement
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $table     = '';
+        $tableSet  = false;
+        $action    = '';
+        $oldName   = null;
+        $newName   = null;
+        $column    = null;
+        $idents    = [];
+        $sawTo     = false;
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                $u = \strtoupper($item->value);
+                if ($u === 'RENAME') {
+                    $action = 'RENAME';
+                } elseif ($u === 'ADD') {
+                    $action = 'ADD_COLUMN';
+                } elseif ($u === 'DROP') {
+                    $action = 'DROP_COLUMN';
+                } elseif ($u === 'TO') {
+                    $sawTo = true;
+                }
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Statement\ColumnDefinition) {
+                $column = $item;
+                continue;
+            }
+            if (\is_string($item)) {
+                if (!$tableSet) {
+                    $table = $item;
+                    $tableSet = true;
+                } else {
+                    $idents[] = $item;
+                }
+                continue;
+            }
+        }
+
+        if ($action === 'RENAME') {
+            if ($sawTo && \count($idents) === 1) {
+                $action = 'RENAME_TO';
+                $newName = $idents[0];
+            } elseif (\count($idents) >= 2) {
+                $action = 'RENAME_COLUMN';
+                $oldName = $idents[0];
+                $newName = $idents[1];
+            }
+        } elseif ($action === 'DROP_COLUMN') {
+            $oldName = $idents[0] ?? null;
+        }
+
+        return new \Inilim\SqliteParser\Ast\Statement\AlterTableStatement(
+            table: $table,
+            action: $action,
+            oldName: $oldName,
+            newName: $newName,
+            column: $column,
+        );
+    }
+    : ::T_ALTER:: ::T_TABLE:: TableName()
+      (
+          <T_RENAME> <T_TO> TableName()
+        | <T_RENAME> (<T_COLUMN>)? TableName() <T_TO> TableName()
+        | <T_ADD> (<T_COLUMN>)? ColumnDefinition()
+        | <T_DROP> (<T_COLUMN>)? TableName()
+      )
+    ;

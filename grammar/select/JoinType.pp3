@@ -1,0 +1,12 @@
+JoinType
+    -> {
+        return $children instanceof \Phplrt\Contracts\Lexer\TokenInterface
+            ? \strtoupper($children->value)
+            : '';
+    }
+    : <T_INNER>
+    | <T_LEFT>
+    | <T_RIGHT>
+    | <T_FULL>
+    | <T_CROSS>
+    ;
