@@ -124,6 +124,7 @@
 %include expression/TrueLiteral.pp3
 %include expression/FalseLiteral.pp3
 %include expression/ColumnReference.pp3
+%include expression/FilterClause.pp3
 %include expression/FunctionCall.pp3
 %include expression/CastExpression.pp3
 %include expression/CaseExpression.pp3

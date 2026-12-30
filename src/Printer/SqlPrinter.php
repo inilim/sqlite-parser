@@ -891,7 +891,13 @@ final class SqlPrinter
             $args = 'DISTINCT ' . $args;
         }
 
-        return $name . '(' . $args . ')';
+        $sql = $name . '(' . $args . ')';
+
+        if ($fn->filter !== null) {
+            $sql .= ' FILTER (WHERE ' . $this->render($fn->filter) . ')';
+        }
+
+        return $sql;
     }
 
     private function renderWindowFunction(WindowFunction $wf): string

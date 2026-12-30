@@ -30,7 +30,8 @@ API; служебные классы перечислены отдельно и 
 - `CollateExpression` — постфиксный `COLLATE collation`.
 - `ColumnReference` — ссылка на колонку; поля `quoted` и `tableQuoted`
   сохраняют признак двойных кавычек для DQS.
-- `FunctionCall` — вызов функции.
+- `FunctionCall` — вызов функции; опциональная FILTER-клауза
+  `FILTER (WHERE ...)` (SQLite 3.30+).
 - `InExpression` — `expr [NOT] IN (...)`.
 - `IsNullExpression` — `expr IS [NOT] NULL`.
 - `LikeExpression` — `LIKE` / `GLOB` (включая `NOT`).

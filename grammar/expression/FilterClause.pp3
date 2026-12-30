@@ -1,0 +1,66 @@
+// ----------------------------------------------------------------------------
+// FILTER (WHERE expr) — фильтр агрегатных функций SQLite 3.30+
+//
+// Синтаксис SQLite:
+//   aggregate-function(...) FILTER (WHERE expr)
+//   aggregate-function(...) FILTER (WHERE expr) OVER (...)
+//
+// FILTER — контекстно-зависимое слово: в SQLite оно НЕ является зарезервированным
+// вне конструкции FILTER (...), поэтому в грамматике слово FILTER сопоставляется
+// как обычный T_IDENT, а его значение проверяется в редьюсере — по образцу
+// NullsOrder (NULLS FIRST/LAST). Это сохраняет возможность использовать
+// `filter` как обычный идентификатор (например, `SELECT filter FROM t`,
+// `SELECT filter(x) FROM t`, `SELECT * FROM filter`).
+//
+// Возвращает узел FilterClause, оборачивающий Expression из `WHERE`. Этот
+// промежуточный узел потребляется редьюсером FunctionCall, чтобы отличить
+// FILTER-выражение от аргументов функции. В итоговое AST FilterClause не
+// попадает — вместо него значение кладётся в FunctionCall::$filter.
+// ----------------------------------------------------------------------------
+
+FilterClause
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } else {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $word = '';
+        $expression = null;
+
+        foreach ($flat as $item) {
+            if ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                if ('' === $word) {
+                    $word = \strtoupper((string) $item->value);
+                }
+                continue;
+            }
+            if ($item instanceof \Inilim\SqliteParser\Ast\Expression) {
+                $expression = $item;
+                continue;
+            }
+        }
+
+        if ('FILTER' !== $word) {
+            throw new \LogicException(
+                'Expected FILTER (WHERE ...), got: ' . $word,
+            );
+        }
+
+        if (!$expression instanceof \Inilim\SqliteParser\Ast\Expression) {
+            throw new \LogicException('FILTER (WHERE ...) without expression');
+        }
+
+        return new \Inilim\SqliteParser\Ast\Expression\FilterClause($expression);
+    }
+    : <T_IDENT> ::T_LPAREN:: ::T_WHERE:: Expression() ::T_RPAREN::
+    ;
