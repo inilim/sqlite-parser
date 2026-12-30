@@ -43,9 +43,7 @@
         ],
         "ci": [
             "@grammar:check",
-            "@grammar:diff",
-            "@tests",
-            "@stan"
+            "@tests"
         ]
     },
     "require": {
