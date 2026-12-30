@@ -84,6 +84,7 @@
 %include select/GroupByClause.pp3
 %include select/HavingClause.pp3
 %include select/OrderByClause.pp3
+%include select/NullsOrder.pp3
 %include select/OrderByItem.pp3
 %include select/LimitClause.pp3
 

@@ -1,0 +1,48 @@
+// ----------------------------------------------------------------------------
+// NULLS FIRST / NULLS LAST
+//
+// В SQLite слова NULLS/FIRST/LAST не обязаны быть зарезервированы вне
+// конструкции ORDER BY, поэтому здесь сопоставляются два T_IDENT, а их
+// значения проверяются в редьюсере. Это сохраняет возможность использовать
+// first/last/nulls как обычные идентификаторы.
+// ----------------------------------------------------------------------------
+
+NullsOrder
+    -> {
+        $children = \is_array($children) ? $children : [$children];
+
+        $flat = [];
+        $collect = static function ($items) use (&$collect, &$flat): void {
+            foreach ($items as $item) {
+                if (\is_array($item)) {
+                    $collect($item);
+                } elseif ($item instanceof \Phplrt\Contracts\Lexer\TokenInterface) {
+                    $flat[] = $item;
+                }
+            }
+        };
+        $collect($children);
+
+        $values = [];
+        foreach ($flat as $token) {
+            $values[] = \strtoupper((string) $token->value);
+        }
+
+        if (2 !== \count($values)) {
+            throw new \LogicException(
+                'Expected NULLS FIRST or NULLS LAST, got: ' . \implode(' ', $values),
+            );
+        }
+
+        if ('NULLS' !== $values[0]
+            || ('FIRST' !== $values[1] && 'LAST' !== $values[1])
+        ) {
+            throw new \LogicException(
+                'Expected NULLS FIRST or NULLS LAST, got: ' . \implode(' ', $values),
+            );
+        }
+
+        return $values[1];
+    }
+    : <T_IDENT> <T_IDENT>
+    ;

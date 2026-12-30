@@ -971,6 +971,9 @@ final class SqlPrinter
         if ($o->desc) {
             $sql .= ' DESC';
         }
+        if (null !== $o->nullsFirst) {
+            $sql .= $o->nullsFirst ? ' NULLS FIRST' : ' NULLS LAST';
+        }
 
         return $sql;
     }

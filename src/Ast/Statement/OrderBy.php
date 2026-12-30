@@ -8,15 +8,14 @@ use Inilim\SqliteParser\Ast\Expression;
 use Inilim\SqliteParser\Ast\Node;
 
 /**
- * ORDER BY item: выражение и необязательный флаг DESC.
- *
- * Пример: ORDER BY обновлен_unix DESC -> expression = ColumnReference('обновлен_unix'), desc = true
+ * @api
  */
 final class OrderBy extends Node
 {
     public function __construct(
         public ?Expression $expression = null,
         public bool $desc = false,
+        public ?bool $nullsFirst = null,
     ) {}
 
     public function getExpression(): ?Expression

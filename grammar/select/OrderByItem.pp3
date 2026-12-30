@@ -1,16 +1,33 @@
+// ----------------------------------------------------------------------------
+// ORDER BY item: expression [ASC|DESC] [NULLS FIRST|LAST]
+// ----------------------------------------------------------------------------
+
 OrderByItem
     -> {
         $children = \is_array($children) ? $children : [$children];
+
         $expression = null;
         $desc = false;
+        $nullsFirst = null;
+
         foreach ($children as $child) {
             if ($child instanceof \Inilim\SqliteParser\Ast\Expression) {
                 $expression = $child;
-            } elseif (\is_string($child) && $child === 'DESC') {
+                continue;
+            }
+            if (!\is_string($child)) {
+                continue;
+            }
+            if ('DESC' === $child) {
                 $desc = true;
+            } elseif ('FIRST' === $child) {
+                $nullsFirst = true;
+            } elseif ('LAST' === $child) {
+                $nullsFirst = false;
             }
         }
-        return new \Inilim\SqliteParser\Ast\Statement\OrderBy($expression, $desc);
+
+        return new \Inilim\SqliteParser\Ast\Statement\OrderBy($expression, $desc, $nullsFirst);
     }
-    : Expression() SortOrder()?
+    : Expression() SortOrder()? NullsOrder()?
     ;
